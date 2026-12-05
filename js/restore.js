@@ -1,0 +1,60 @@
+import {buildBackup,zipEngine} from './backup.js';
+const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const idOK=v=>typeof v==='string'&&v.length>0;
+const LIMIT=512*1024*1024;
+export async function inspectBackup(db,file,progress=()=>{}){
+ assert(file.size>0&&file.size<=LIMIT,'ZIP leer oder größer als 512 MiB');
+ const Zip=await zipEngine(),zip=await Zip.loadAsync(await file.arrayBuffer());
+ const files=Object.values(zip.files).filter(e=>!e.dir);
+ let total=0;for(const e of files){assert(!e.unsafeOriginalName||e.unsafeOriginalName===e.name,'Unsicherer ZIP-Pfad');const n=e._data?.uncompressedSize;assert(Number.isSafeInteger(n)&&n>=0,'ZIP-Größe nicht prüfbar');total+=n;assert(total<=LIMIT,'Entpackte Daten größer als 512 MiB');}
+ const checked=await Zip.loadAsync(await file.arrayBuffer(),{checkCRC32:true});
+ const read=async p=>{const e=checked.file(p);assert(e,'Datei fehlt: '+p);return JSON.parse(await e.async('string'))};
+ const m=await read('manifest.json'),names=Array.from(db.objectStoreNames).filter(n=>n!=='backups');
+ assert(object(m)&&m.format==='NutriTrackBackup'&&m.formatVersion===1&&m.databaseVersion===db.version,'Unbekanntes oder inkompatibles Sicherungsformat');
+ assert(object(m.counts)&&Array.isArray(m.binary)&&Object.keys(m.counts).length===names.length&&names.every(n=>Object.hasOwn(m.counts,n)),'Datenbanktabellen unvollständig');
+ const data={},maps={},used=new Set(),paths=new Map();
+ for(const b of m.binary){assert(object(b)&&typeof b.path==='string'&&/^images\/(products|nutrition|imports|other)\/[a-zA-Z0-9._-]+$/.test(b.path)&&!paths.has(b.path)&&names.includes(b.store)&&idOK(b.recordId)&&Array.isArray(b.field)&&Number.isSafeInteger(b.size)&&b.size>=0&&typeof b.mime==='string','Ungültiger Bildverweis');paths.set(b.path,b);}
+ async function decode(v,store,id,field=[]){if(Array.isArray(v))return Promise.all(v.map((x,i)=>decode(x,store,id,[...field,i])));if(object(v)){if(Object.hasOwn(v,'$nutritrackBlob')){const p=v.$nutritrackBlob,b=paths.get(p);assert(Object.keys(v).length===1&&b&&!used.has(p)&&b.store===store&&b.recordId===id&&JSON.stringify(b.field)===JSON.stringify(field),'Bildzuordnung ungültig');const e=checked.file(p);assert(e,'Bild fehlt: '+p);const a=await e.async('uint8array');assert(a.length===b.size,'Bildgröße stimmt nicht');used.add(p);return new Blob([a],{type:b.mime});}return Object.fromEntries(await Promise.all(Object.entries(v).map(async ([k,x])=>[k,await decode(x,store,id,[...field,k])])));}return v;}
+ for(const n of names){const rows=await read('data/'+n+'.json');assert(Array.isArray(rows)&&rows.length===m.counts[n],'Anzahl stimmt nicht: '+n);const map=new Map();for(const row of rows){assert(object(row)&&idOK(row.id)&&!map.has(row.id),'Ungültige oder doppelte ID: '+n);map.set(row.id,await decode(row,n,row.id));}maps[n]=map;data[n]=Array.from(map.values());progress(n);}
+ assert(used.size===paths.size&&files.length===1+names.length+paths.size,'Unerwartete oder ungenutzte Dateien');
+ const foods=maps.foods,ns=maps.nutrients,images=maps.images,codes=new Set();let maxCode=0;
+ for(const f of foods.values()){assert(typeof f.name==='string'&&typeof f.code==='string'&&/^LM\d+$/.test(f.code)&&!codes.has(f.code)&&ns.get(f.nutrientId)?.foodId===f.id,'Ungültiges Lebensmittel oder Nährwertverweis');codes.add(f.code);maxCode=Math.max(maxCode,Number(f.code.slice(2)));for(const [k,t] of [['productImageId','PROD'],['nutritionImageId','NW']])if(f[k]!=null){const x=images.get(f[k]);assert(x&&x.foodId===f.id&&x.type===t,'Ungültige Bildzuordnung');}}
+ for(const n of ns.values()){assert(foods.has(n.foodId)&&object(n.values)&&object(n.basis)&&['100g','100ml','portion'].includes(n.basis.type)&&Object.values(n.values).every(v=>v===null||(typeof v==='number'&&Number.isFinite(v)&&v>=0)),'Ungültige Nährwertversion');}
+ for(const x of images.values()){assert(foods.has(x.foodId)&&['PROD','NW'].includes(x.type)&&x.blob instanceof Blob&&x.blob.size>0,'Ungültiger Bilddatensatz');if(x.previousImageId!=null){const prev=images.get(x.previousImageId);assert(prev&&prev.foodId===x.foodId&&prev.type===x.type,'Ungültige Bildhistorie');}}
+ assert(maxCode===0||(Number.isSafeInteger(maps.settings.get('foodCounter')?.value)&&maps.settings.get('foodCounter').value>=maxCode),'Produktzähler ungültig');
+ return {data,manifest:m};
+}
+function replace(db,data){return new Promise((resolve,reject)=>{const names=Object.keys(data),tx=db.transaction(names,'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('Wiederherstellung abgebrochen; Änderungen zurückgerollt'));try{for(const n of names){const s=tx.objectStore(n);s.clear();for(const row of data[n])s.add(row);}}catch(e){tx.abort();reject(e);}});}
+export function renderRestore(panel,db){
+ const root=document.createElement('section');panel.append(root);
+ const make=(parent,tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;parent.append(e);return e};
+ make(root,'h2','Backup wiederherstellen');
+ make(root,'p','Stellt einen früheren Datenbestand wieder her. Bitte vorher andere NutriTrack-Fenster schließen.');
+ const step=(title,desc)=>{const s=make(root,'section');s.style.marginTop='1rem';s.style.paddingTop='0.75rem';s.style.borderTop='1px solid currentColor';const h=make(s,'h3',title);make(s,'p',desc);return [s,h]};
+ const [one,h1]=step('1. Backup auswählen','Wähle die ZIP-Datei aus, deren Daten du wiederherstellen möchtest.');
+ const input=make(one,'input');input.type='file';input.accept='.zip,application/zip';input.setAttribute('aria-label','Backup-Datei auswählen');
+ const summary=make(one,'pre');summary.style.whiteSpace='pre-wrap';summary.style.overflowWrap='anywhere';
+ const [two,h2]=step('2. Aktuelle Daten vorsorglich sichern','Deine jetzigen Daten werden später ersetzt. Sichere sie deshalb zuerst außerhalb von NutriTrack.');
+ const safety=make(two,'button','Aktuelle Daten sichern');
+ const options=make(two,'div');const filename=make(options,'p');filename.style.overflowWrap='anywhere';
+ make(options,'p','Speichere das Sicherheitsbackup in Dateien oder Nextcloud. Eine der beiden Möglichkeiten genügt.');
+ const download=make(options,'button','Sicherheitsbackup herunterladen');
+ const share=make(options,'button','In Dateien sichern / Teilen');
+ const label=make(options,'label');label.style.display='flex';label.style.alignItems='flex-start';label.style.gap='0.5rem';
+ const check=document.createElement('input');check.type='checkbox';check.style.width='auto';check.style.flexShrink='0';label.append(check,document.createTextNode('Ich habe das Sicherheitsbackup außerhalb von NutriTrack gespeichert und geprüft. Seitdem habe ich keine Daten verändert.'));
+ const [three,h3]=step('3. Backup wiederherstellen','Achtung: Deine aktuellen Daten werden durch das in Schritt 1 ausgewählte Backup ersetzt. Es findet keine Zusammenführung statt.');
+ const apply=make(three,'button','Backup jetzt wiederherstellen');
+ const status=make(root,'p');status.setAttribute('role','status');
+ for(const b of [safety,download,share,apply])b.type='button';
+ let candidate=null,backup=null,canShare=false,working=false;
+ function draw(){input.disabled=working||!db;two.hidden=!candidate;three.hidden=!candidate||!backup||!check.checked;options.hidden=!backup;share.hidden=!canShare;summary.hidden=!candidate;safety.disabled=working||!candidate;download.disabled=share.disabled=check.disabled=working;apply.disabled=working||!candidate||!backup||!check.checked;h1.textContent=(candidate?'✓ ':'')+'1. Backup auswählen';h2.textContent=(backup&&check.checked?'✓ ':'')+'2. Aktuelle Daten vorsorglich sichern';}
+ function reset(){candidate=backup=null;canShare=false;check.checked=false;summary.textContent=filename.textContent='';draw();}
+ reset();status.textContent='Schritt 1: Bitte ein Backup auswählen.';
+ input.onchange=async()=>{reset();const f=input.files?.[0];if(!f){status.textContent='Schritt 1: Bitte ein Backup auswählen.';return;}working=true;draw();status.textContent='Backup wird geprüft …';try{candidate=await inspectBackup(db,f,n=>status.textContent='Prüfe '+n+' …');const m=candidate.manifest;summary.textContent='Datei: '+f.name+'\nSicherung: '+new Date(m.createdAt).toLocaleString('de-DE')+'\nApp-Version: '+m.appVersion+'\n'+Object.entries(m.counts).map(([k,v])=>({foods:'Lebensmittel',nutrients:'Nährwertversionen',images:'Bilder',settings:'Einstellungen',recipes:'Rezepte',recipeVersions:'Rezeptversionen',preparations:'Zubereitungen',mealTemplates:'Mahlzeitenvorlagen',diary:'Tagebucheinträge',targets:'Ziele',categories:'Kategorien',importQueue:'Importwarteschlange'}[k]||k)+': '+v).join('\n');status.textContent='Backup erfolgreich geprüft. Weiter mit Schritt 2: aktuelle Daten sichern.';}catch(e){status.textContent='Backup abgelehnt: '+e.message;}finally{working=false;draw();}};
+ safety.onclick=async()=>{backup=null;canShare=false;check.checked=false;working=true;draw();try{backup=await buildBackup(db,p=>status.textContent='Sicherheitsbackup wird erstellt: '+Math.round(p)+' %');backup.name=backup.name.replace('NutriTrack_Backup_','NutriTrack_Sicherheitsbackup_');filename.textContent=backup.name;try{canShare=Boolean(navigator.share&&navigator.canShare?.({files:[new File([backup.blob],backup.name,{type:'application/zip'})]}));}catch{canShare=false;}status.textContent='Sicherheitsbackup bereit. Bitte herunterladen oder in Dateien sichern und anschließend das Kästchen bestätigen.';}catch(e){status.textContent='Sicherheitsbackup fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
+ download.onclick=()=>{if(!backup)return;const u=URL.createObjectURL(backup.blob),a=document.createElement('a');a.href=u;a.download=backup.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);status.textContent='Download angefordert. Bitte gespeicherte Datei prüfen und das Kästchen bestätigen.';};
+ share.onclick=async()=>{if(!backup)return;working=true;draw();try{await navigator.share({files:[new File([backup.blob],backup.name,{type:'application/zip'})]});status.textContent='Bitte Ablage prüfen und das Kästchen bestätigen.';}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. Sicherheitsbackup bleibt bereit.':'Teilen fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
+ check.onchange=()=>{draw();status.textContent=check.checked?'Schritt 3: Du kannst jetzt das ausgewählte Backup wiederherstellen.':'Schritt 2: Bitte externe Ablage bestätigen.';};
+ apply.onclick=async()=>{if(working||!candidate||!backup||!check.checked)return;if(!confirm('ACHTUNG: Alle aktuellen Datenbanktabellen außer internen Backups werden durch die ausgewählte Sicherung ersetzt. Fortfahren?'))return;working=true;draw();try{await replace(db,candidate.data);h3.textContent='✓ 3. Backup wiederherstellen';status.textContent='Wiederherstellung abgeschlossen. App wird neu geladen.';alert('Wiederherstellung abgeschlossen. Bitte Lebensmittel und Bilder kontrollieren.');location.reload();}catch(e){status.textContent='Wiederherstellung fehlgeschlagen: '+e.message;working=false;draw();}};
+}

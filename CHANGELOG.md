@@ -1,0 +1,182 @@
+# Änderungshistorie
+
+Die Einträge dokumentieren den jeweiligen historischen Stand. Frühere OCR-Entscheidungen, Funktionen und Prüfungen beziehen sich auf die damals genannten Versionen. Die aktuelle Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md).
+
+### 0.3.2 – Update 1
+- Safari meldet veraltete App-Version trotz Neustart; private Sitzung und Mac laden neue Version.
+- Service Worker lädt Shell ohne alten HTTP-Cache, aktiviert sich nach vollständigem Download und übernimmt Clients. Manuelle Updateprüfung im Menü; kein automatischer Seitenreload, IndexedDB unverändert.
+- Nutzer bestätigt am 03.12.2026, dass die Aktualisierung nun funktioniert. Getrennte Prüfung Safari/Home-Bildschirm und künftiger Versionswechsel noch nicht ausdrücklich bestätigt.
+
+## 0.3.2 – Bilderverwaltung (iPhone-Abnahme bestanden)
+- Standardisierte Dateinamen, getrennte Bildversionen, Historie, Vorschau, Export, Wiederherstellung und Entfernen der Zuordnung.
+- Altbilder erhalten Metadaten beim nächsten Speichern des jeweiligen Produkts; Originale bleiben unverändert. Historische Dateinamen bleiben bei Produktumbenennung bestehen.
+- Export über Browser-Download; iOS-Verhalten und Offline-Funktion noch zu testen. Kein Backup oder OCR.
+
+## 0.3.1 – Kamera und Dateiauswahl (iPhone-Abnahme bestanden)
+- Zwei optionale Bildfelder mit nativer Kamera/Dateiauswahl, Vorschau und Validierung.
+- Originalbilder lokal als Blob gespeichert, gemeinsam mit Lebensmittel in einer Transaktion; ersetzte Bilder bleiben erhalten.
+- Bildstatus in Produktliste und vorhandene Bildfilter angebunden.
+- 30 MB pro Bild als vorläufiges Limit; unterstützte Formate abhängig vom Browser. Dateinomenklatur, Bildhistorienansicht, OCR und Backup folgen. iPhone-Abnahme durch Nutzer: 14/14 bestanden, einschließlich Kamera, Fotomediathek, Dateien-App, Vorschau, Speicherung, Neustart, nachträglicher Bildzuordnung, Ersatz, Verwerfen, optionaler Bilder, Bildfilter und Offline-Bildaufnahme/-Speicherung.
+
+## 0.2.0 – Lebensmitteldatenbank (iPhone-Abnahme bestanden)
+- Manuelle Lebensmittelverwaltung, UUID und fortlaufende LM-ID, Nährwertversionen, Archivierung.
+- Suche, Einzelfilter, Favoriten, Sortierung, Duplikathinweise, zusätzliche Nährstoffe und eigene Einheiten.
+- Offline-App-Shell aktualisiert; bestehende IndexedDB-Struktur unverändert.
+- iPhone-Praxistest durch Nutzer: 12 von 14 bestanden (Version, Anlegen, ID, Nährwerte, zusätzliche Nährstoffe, Einheiten, Bearbeiten, Suche, Favoriten, fehlende Informationen, Duplikathinweise, Archivierung/Wiederherstellung). Neustart-Persistenz und Offline-Lebensmittelverwaltung noch nicht bestätigt; kein gemeldeter Fehlschlag.
+- Bilder/OCR, kombinierte Filter und Backup folgen.
+
+## 0.1.1 – App-Symbol
+- Neues vom Nutzer bestätigtes NutriTrack-Design als PNG (180, 192, 512 px).
+- Apple-Touch-Icon, Manifest und Offline-Cache aktualisiert.
+- Versionsanzeige angepasst; Datenbank unverändert.
+- Neues App-Symbol auf dem iPhone durch Nutzer erfolgreich bestätigt.
+
+## 0.1.0 – Grundgerüst
+- Pflichtenheft 1.0 und Projektverwaltung erstellt.
+- PWA-Grundgerüst, Navigation, Light-/Dark-Modus, IndexedDB und Service Worker implementiert.
+- iPhone-Abnahme durch Nutzer: 6/6 bestanden (Safari, Navigation, Designwechsel, persistente Designwahl, Home-Bildschirm, Offline-Neustart).
+- Android/Desktop, PDF-Pflichtenheft und weitere Fachfunktionen noch ausstehend.
+
+### Offener Speicherbefund zu 0.2.0
+- Nutzer meldet fehlende Datensätze nach Schließen sowie beim Wechsel von Safari zur Home-Bildschirm-PWA. Speichertrennung und Persistenz innerhalb desselben Kontexts getrennt prüfen. Offline-Test offen; Abnahme blockiert.
+
+- Ergänzender Nutzertest: Datensätze bleiben nach vollständigem Neustart sowohl in Safari als auch in der installierten PWA erhalten. Getrennte Speicherbereiche sind die plausible Erklärung für den Wechselbefund; technische Ursache nicht abschließend verifiziert. Abnahmestand 13/14, Offline-Test offen.
+
+- Abschließender Offline-Abnahmetest durch Nutzer bestanden. iPhone-Abnahme insgesamt 14/14 bestanden. Android/Desktop, kombinierte Filter, sichtbare Versionshistorie, erweiterte Kategorienverwaltung und Datensicherung bleiben offen.
+
+- 03.12.2026: Nutzer bestätigt Abnahme 0.3.2 (Update 1), 16/16 bestanden: Versionsanzeige, Altbilder, Dateinamen, getrennte Versionierung, Ersatz, Historie, Vorschau, Wiederherstellung, nächste Versionsnummer, Originalname/Größe, Export, Entfernen und Erhalt historischer Bilder, Neustart und Offline-Betrieb. Künftige Versionswechsel, Android/Desktop und Datensicherung bleiben offen.
+
+## 0.3.3 – OCR (Integration, Installation offen)
+- OCR-Oberfläche für gespeicherte Nährwertbilder, Deutsch/Englisch/Italienisch, Bildskalierung und Graustufen, Fortschritt, editierbarer Rohtext je Bildversion.
+- Lokale gepinnte OCR-Abhängigkeiten müssen über manuellen GitHub-Workflow installiert werden. Offline-Cache beim ersten Abruf; Offline-Test je Sprache offen. Keine automatische Nährwertzuordnung. Veröffentlichung und Geräteabnahme offen.
+
+- 03.12.2026: OCR-Installationsworkflow erfolgreich (17 Sekunden laut Nutzer-Screenshot); Commit 22385de2b976d2ac8b92e22f9cbcb34d69a2673d mit 15 Bibliotheks-, Sprachmodell- und Lizenzdateien verifiziert. Pages-Veröffentlichung und OCR-Laufzeittest offen.
+
+## 0.3.3.1 – Bildzuschnitt und Rotation (Testversion)
+- Touch-/Maus-Auswahlrahmen mit Verschieben und Eckgriffen, 90°-Rotation und Feindrehung ±15°, Reset; OCR verarbeitet nur Ausschnitt, Original bleibt unverändert. Rotation setzt Ausschnitt zurück. OCR-Cache wird beim Versionswechsel übernommen. Keine perspektivische Entzerrung oder neuen Filter. Geräteabnahme offen.
+
+## 0.3.3.2 – OCR-Bildoptimierung (Testversion)
+- Nutzer bestätigt gute Touch-Bedienung des Zuschnitts; vollständige Abnahme 0.3.3.1 offen. Farb-/Grau-/Otsu-/adaptive Filter, Helligkeit, Kontrast, OCR-Vorschau, PSM 6/3/4/11, geschätzte Konfidenz, bis 2-fache Skalierung (max. 2400 px). Standard Graustufen, Kontrast +20, Textblock. Original unverändert. Laufzeit- und Offline-Test offen.
+
+## 0.3.3.3 – Positionsbasierte OCR (Testversion)
+- Wortkoordinaten aus Tesseract 5, geometrische Zeilengruppierung nach medianer Worthöhe, einstellbare Spaltengrenze (65 %), Wortbox-Diagramm, zweispaltige Rohtexttabelle und Kopieren. Originaltext und Geometrie je Bild gespeichert. Keine numerische Korrektur oder automatische Nährwertzuordnung. Kontraststandard +60 nach sieben Tests eines Fotos. Laufzeit-, Offline- und Mehrproduktprüfung offen.
+
+## 0.3.4 – OCR-Nährwertübernahme (Testversion)
+- Vorschläge aus Rohtext und geometrischen Zeilen, grundlegende DE/EN/IT-Bezeichnungen, widersprüchliche oder mehrdeutige Grammwerte ausgelassen, keine automatische Ziffernkorrektur. Übernahme per Button nur in leere Felder, Basisbestätigung, farbige Prüfhinweise und Bestätigung vor Produktspeicherung. Bestehende Werte unverändert. OCR weiterhin auf gespeichertem Bild; bei Bildwechsel zuerst speichern. Geräteabnahme offen.
+
+### Abnahme 0.3.4 – 03.12.2026
+Nutzer bestätigt 12/12 Funktionstests: Version, Produkt öffnen, Zuschnitt, OCR, Vorschläge, Übernahme in leere Felder, Basisbestätigung, Feldkontrolle, Korrektur, Ergänzung, Speicherung mit Prüfbestätigung, erneutes Öffnen und Wertekontrolle. Funktionsabnahme bestanden; keine Aussage über 100 % OCR-Genauigkeit. Separate Offline-, Mehrprodukt-, Sprach- und Überschreibschutztests bleiben offen.
+
+## 0.3.4.3 – Direkte OCR (Testversion)
+OCR auf neu ausgewähltem Nährwertbild vor Produktspeicherung; Wechsel und Verwerfen setzen OCR-Ansicht zurück, laufende OCR blockiert Bildwechsel und Speichern. Neue Bilddatei und OCR-Metadaten gemeinsam mit Produkt gespeichert. Bereits übernommene Formularwerte bleiben bei Bildwechsel erhalten und müssen geprüft werden. Geräteabnahme offen.
+
+### Abnahme 0.3.4.3 – 03.12.2026
+Alle 15 Prüfpunkte in der Checkliste markiert; Nutzer meldet grundsätzlich OK mit zwei Bedienhinweisen.
+
+## 0.3.4.4 – Bedienkomfort und Dezimaldarstellung
+- Numerische Formularwerte und OCR-Vorschläge mit deutschem Dezimalkomma; vorhandener Parser akzeptiert Komma und Punkt, speichert Zahlen unverändert numerisch. Keine Datenmigration. Rohtext bleibt unverändert.
+- Versionsnummer und gemeinsamer Aktualisierungsknopf auf Heute und im Menü. Heute bleibt Startseite. Geräteabnahme offen.
+
+### Abnahme 0.3.4.4 – 03.12.2026
+7/8 Prüfpunkte bestanden: Version und Update auf Heute, Update im Menü, OCR mit Dezimalkomma, manuelle Kommaeingabe, Dezimaldarstellung nach erneutem Öffnen, Erhalt bisheriger Lebensmittel. Manuelle Punkteingabe noch offen, kein festgestellter Fehler. Nutzeranforderungen im getesteten Umfang erfüllt.
+
+### Abschluss Abnahme 0.3.4.4
+Nutzer verzichtet ausdrücklich auf den optionalen Test der manuellen Dezimalpunkteingabe, da die Smartphone-Tastatur diesen nicht anbietet. Alle sieben relevanten Prüfpunkte bestanden; Version für den vorgesehenen Einsatz abgenommen.
+
+## 0.3.4.5 – Manuelle Datensicherung (Testversion)
+Lokaler ZIP-Export mit JSZip 3.10.1, konsistentem IndexedDB-Lesesnapshot, JSON je Store außer backups, Original-Blobs mit Manifest-Zuordnung, Fortschritt, Download und optionalem nativen Teilen. Keine Verschlüsselung, kein Restore, keine automatische Sicherung. Exportzeit ist keine Bestätigung der externen Ablage. Speichergrenzen und Geräteabnahme offen. Massenimport: Modus C, gemischte Bilder, 50–200, Backup und Restore vor Echtimport.
+
+### Abnahme 0.3.4.5 – 03.12.2026, 14:11
+Nutzer bestätigt 15/15 Funktionstests einschließlich ZIP-Erstellung, externer Ablage, Entpacken, Manifest, Datenbankdateien, Produkt- und Nährwertbilder, Lesbarkeit der Originalbilder, Exportdatum, unveränderter Lebensmittel und Export im Flugmodus. Exportabnahme bestanden. Wiederherstellung und Belastungstest mit 50–200 Bildern weiterhin offen.
+
+## 0.3.4.6 – Wiederherstellung (Testversion)
+ZIP Format 1, CRC32, Größenlimit 512 MiB komprimiert und entpackt, Tabellen/IDs/Bildreferenzen/Nährwerte/Produktzähler prüfen. Vorschau ohne Schreibzugriff; Sicherheitsexport und Nutzerbestätigung vor vollständigem Ersetzen in einer IndexedDB-Transaktion (backups ausgenommen). Keine Zusammenführung. Andere Fenster schließen; externe Ablage nur durch Nutzer bestätigbar. Keine vollständige semantische Prüfung zukünftiger Tabellen, keine geräteübergreifende Sperre. Geräte- und Rollbacktests offen.
+
+### Abnahme 0.3.4.6 – 03.12.2026
+Nutzer bestätigt erfolgreiche Wiederherstellung nach Erklärung der Sicherheitssicherung und erteilt die Funktionsabnahme. Keine Einzelbestätigung aller 23 Prüfpunkte. Benutzerführung und Bezeichnungen waren zunächst unklar; Verbesserung in 0.3.4.7 vorgeschlagen. Belastungstest mit 50–200 Bildern und gezielter Transaktions-Rollbacktest weiterhin offen.
+
+## 0.3.4.7 – Benutzerführung Wiederherstellung (Testversion)
+Drei nummerierte Schritte, kontextabhängige Sichtbarkeit, verständliche Hinweise, deutsche Tabellenbezeichnungen, Sicherheitsbackup mit eigenem Dateinamen, Fortschritts- und Bestätigungstexte. ZIP-Prüfung und transaktionales Ersetzen unverändert. Format 1 unverändert. Geräteabnahme offen.
+
+## 0.3.4.8 – Externe KI (Testversion)
+Englischer Prompt 1.1, Zwischenablage mit manuellem Fallback, JSON-Eingabe und strukturelle Validierung. Format 1 akzeptiert ältere Antworten ohne product_state und unit_weight_g. Keine automatische Übernahme, keine Speicherung der Antwort, keine API. Plausibilität und kontrollierte Übernahme folgen in 0.3.4.9. Abnahme 0.3.4.7 und Gerätetests offen.
+
+### Abnahme 0.3.4.8 – 03.12.2026
+Nutzerabnahme: 16/16 Prüfpunkte bestanden. Version, Produkterfassung, Bildauswahl, OCR, KI-Bereich, Prompt-Kopie, externe KI, JSON-Rückgabe, Formatprüfung, Anzahl und Basis, Ablehnung ungültiger Texte und negativer Werte, unveränderte Bestandsdaten sowie lokale Prompt-/JSON-Funktion im Flugmodus bestätigt. Keine unabhängigen automatisierten Tests. Abnahme 0.3.4.7 weiterhin offen.
+
+## 0.3.4.9 – Kontrollierte KI-Übernahme (Testversion)
+Vorschau, Plausibilitätswarnungen, Konflikthinweise, Ergänzung leerer Felder, Zusatznährstoffe, optionale Produktdaten, Stückgewicht, Basisprüfung und Herkunft auf Nährwertversion. Volumenportionen nicht unterstützt. Keine automatische Speicherung. Geräteabnahme offen.
+
+## 0.3.4.10 – KI-Importvorschau
+Strukturierte farbige Vorschau, Konflikte vor Übernahme, Basis-Sperre, Prompt 1.2, optionale Portionsanzahl und Portionsgewicht, Maßeinheit Portion. Schema 1 bleibt rückwärtskompatibel. Nutzer bestätigte in 0.3.4.9 Gemini-Import inklusive Calcium, Zuckerwarnung und Überschreibschutz; Gesamtabnahme offen. Gerätetests für 0.3.4.10 offen.
+
+### Abnahme 0.3.4.10 – 03.12.2026
+Nutzerabnahme: 18/18 Prüfpunkte bestanden. Bestätigt wurden Prompt 1.2, Gemini, die strukturierte farbige Vorschau, Konflikt- und Plausibilitätsprüfung einschließlich Zuckerwarnung und Warnungsanzahl, Überschreibschutz, Portionsanzahl und Maßeinheit 25 g, Calcium, ältere JSON-Antworten, Speicherung und erneutes Öffnen, OCR und Offline-Import. Keine unabhängigen automatisierten Tests, einschließlich Laufzeittests. Nächster Meilenstein 0.3.5.0 ist die Gesamtabnahme der Nährwerterkennung. Dabei noch offene Einzelprüfungen früherer Versionen berücksichtigen.
+
+## 0.3.4.11 – F-001: KI-Vorschau ohne Farben und Rahmen
+Gesamtabnahme 0.3.5.0 bei 12/18 unterbrochen: Nutzer meldet fehlende Hintergründe und Rahmen trotz funktionierender Prüfungen. CSS-Spezifität korrigiert, Vorschau zusätzlich direkt formatiert, versionierte CSS-URL im Offline-Shell-Cache, Cache-Version erhöht. Keine Datenbankänderung. Genaue Ursache auf dem Gerät nicht bestätigt; Regressionstest offen.
+
+### Abnahme 0.3.4.11 – 04.12.2026
+Nutzer meldet 11/11 Regressionstests bestanden: Version, Rahmen, alle vier Farben, Konflikt- und Plausibilitätsanzeige, helles/dunkles Design, Neustart, Offline-Darstellung und Überschreibschutz. F-001 geschlossen. Gesamtabnahme 0.3.5.0: 13/18 bestanden einschließlich nachgeprüfter Konflikt- und Plausibilitätsprüfung; fünf übrige Integrationsprüfungen offen. Keine unabhängigen automatisierten Laufzeittests; ursprüngliche Ursache nicht zweifelsfrei bestätigt.
+
+## Gesamtabnahme 0.3.5.0 – 04.12.2026
+
+Historische Bezeichnung aus der damaligen Planung. Diese Prüfung auf Programmstand 0.3.4.11 einschließlich lokaler OCR und der aktuelle Release-Meilenstein 0.3.5.0 haben unterschiedliche Abnahmeumfänge.
+
+Abgeschlossen auf Programmstand 0.3.4.11: 18/18 Prüfpunkte durch Nutzer bestanden. Manuelle Produkterfassung 3/3, Bildverwaltung 3/3, lokale OCR 3/3, KI-gestützte Erkennung 4/4, Datenintegrität und Betrieb 5/5. Restabnahme bestätigt unveränderte Bestandsprodukte, Neustart, Suche/Bearbeitung, Offline-Funktionalität und vollständige Datensicherung. F-001 geschlossen (11/11 Regressionstests). Keine Programmänderung oder Versionsanhebung durch diese Abnahme. Unabhängige automatisierte Laufzeittests und Massenimport-Lasttests stehen aus. Nächster Entwicklungsschritt: 0.3.5.1 Mehrfachauswahl und Dateiimport.
+
+## 0.3.4.12 – Bedienkomfort und F-002
+Globaler Designschalter ohne Neurendern der Eingabemaske, lokale bedarfsgeladene Produktvorschaubilder (72 CSS-Pixel, 144 Pixel Canvas), Portionsgewicht separat als optionales food.portionWeightG gespeichert; Nährwertbasis bleibt unverändert. Alte Portionsbasis bzw. vorhandene Portionseinheit als Anzeige-Fallback, KI ergänzt nur leeres Portionsgewicht; abweichende Portionsbasis blockiert. Keine IndexedDB-Schemaanhebung. Massenimport zurückgestellt. Geräteabnahme offen.
+
+### Abnahme 0.3.4.12 – 04.12.2026
+Nutzerabnahme 23/23 bestanden: Allgemein 1/1, globaler Designschalter 5/5, Produkt-Thumbnails 6/6, Portionsgewicht 8/8, Regression 3/3. F-002 geschlossen. Alle drei Nährwertbasen, Dezimalwerte, Änderung/Löschung, KI-Ergänzung und Schutz vorhandener Portionsgewichte bestätigt. Offline-Thumbnails, unveränderte Bestandsprodukte und vollständige Datensicherung bestätigt. Keine offenen Punkte dieses Abnahmeprotokolls. Keine unabhängigen automatisierten Laufzeit- oder Lasttests. Massenimport auf Nutzerwunsch weiterhin zurückgestellt.
+
+## 0.3.4.13 – Bildhistorie und Erkennungsdaten
+Einzel-/Sammellöschung historischer Bilder mit Bestätigung und Schutz aktueller Zuordnungen; Bildgrößen und Versionszähler. OCR-Arbeitsdaten nicht mehr persistent; alte OCR-Daten und KI-Warnungen/qualifizierte Arbeitswerte beim Produktspeichern oder zentraler Bereinigung entfernt. Herkunft und numerische Nährwerte erhalten. Geräteabnahme offen; Massenimport zurückgestellt.
+
+### Abnahme 0.3.4.13
+Nutzerabnahme 35/35 bestanden (Allgemein 2/2, Bildverwaltung 11/11, OCR 7/7, KI 5/5, Speicherbereinigung 4/4, Regression 6/6). Neue Wünsche für 0.3.4.14: Zusammenfassung übernommener Werte, farbliche Feldumrandung, einzeln auswählbare Änderungen bei Konflikten für OCR und KI. Umsetzung noch nicht begonnen. Massenimport weiterhin zurückgestellt.
+
+## 0.3.4.14 – Kontrollierte Datenübernahme
+OCR und KI: gemeinsame Auswahlmaske mit Radiobuttons über bisherigem und erkanntem Wert, Checkboxen für neue Werte, Warnbestätigung, Schnellauswahl, Zusammenfassung und farbige Feldumrandung. KI-Vorschau bleibt vorgelagert. Nährwertbasis geschützt; Arbeitsdaten temporär. Geräteabnahme offen. Massenimport zurückgestellt.
+
+## 0.3.4.15
+0.3.4.14: Abnahme unterbrochen (12/47 bestanden laut übermittelter Liste), F-003 KI-Auswahl nach OCR. Nutzerentscheidung: lokale OCR entfällt. KI-Auswahl direkt in Vorschau, sichtbare Importblockade, Zurück-Navigation mit Listenstatus und Speichern/Verwerfen/Weiter bearbeiten. OCR-Cache nicht mehr übernommen. Historische Daten bleiben erhalten. Geräteabnahme offen.
+
+## 0.3.4.16
+Produktlöschung für aktive und archivierte Produkte, Vorschau mit Anzahl der Nährwertversionen und Bilder sowie Bildbytes, explizite Bestätigung, atomare Transaktion mit erneuter Prüfung, globaler Produktzähler bleibt erhalten. Abhängige Stores vorläufig konservativ geschützt. Historische Snapshot-Anforderungen verbindlich ergänzt. Abnahme offen; 0.3.4.15 noch nicht abgenommen.
+
+## 0.3.4.17
+F-003: Nutzer bestätigt Basiskonflikt als Ursache. Abweichende Basis als Radio-Auswahl vor Nährwerten, bisherige Basis vorausgewählt, Übernahme erst nach Wahl der KI-Basis und ausdrücklicher Bestätigung. Keine Umrechnung; Basisänderung in Zusammenfassung und Feldmarkierung, Portionsbasis aktualisiert. Unbekannte Werte grau. Abnahme offen.
+
+### Abnahme 0.3.4.17 – 04.12.2026
+Nutzerabnahme 19/19 bestanden, keine offenen Testfälle dieser Version. F-003 geschlossen: Basis-Radiobuttons, Nährwertauswahl trotz Basiskonflikt, Sperre bis zur Wahl der KI-Basis, Sicherheitsbestätigung und Abbruch ohne Änderung, Basisübernahme und Markierung, Zusammenfassung, unbekannte Werte, identische Basis, Speicherung und Offline-JSON-Import bestätigt. Abnahmen 0.3.4.15 und 0.3.4.16 weiterhin separat offen. Keine Änderung am Anwendungscode.
+
+### Gemeinsame Regression 0.3.4.17 – 04.12.2026
+Nutzerabnahme 76/76 bestanden, keine Beanstandungen: OCR-Rückbau 5/5, KI-Datenübernahme 12/12, Zusammenfassung/Markierungen 12/12, Navigation 12/12, Archivierung 5/5, Produktlöschung 17/17, allgemeine Regression 13/13. Funktionale Abnahmen 0.3.4.15 und 0.3.4.16 abgeschlossen auf 0.3.4.17. Zusammen mit vorheriger Abnahme 95/95. Physische Entfernung verbliebener OCR-Ressourcen und Meilenstein 0.3.5.0 weiterhin offen. Historische Tagebuchintegrität erst nach Implementierung prüfbar. Keine Änderung am Anwendungscode.
+
+## 0.3.4.18 – Technische OCR-Bereinigung
+
+Stand der technischen Bereinigung vor der unten dokumentierten Nutzerabnahme.
+
+Aus dem versionierten Dateibaum wurden 16 Dateien entfernt. Die 15 OCR-Ressourcen und der Installationsworkflow umfassten zusammen 36.141.939 Byte (36,14 MB). Die aktive Shell enthält keine OCR-Abhängigkeiten. Bestehende Produktdaten, Bilder, Historien und Herkunftskennzeichnungen bleiben erhalten, ebenso die Möglichkeit zur Bereinigung alter Arbeitsdaten. Der Versionswechsel erfolgte ohne Datenmigration. Die Git-Historie blieb unverändert. Tatsächlicher Gerätespeicher und Laufzeitabnahme waren zu diesem Zeitpunkt offen.
+
+### Nutzerabnahme 0.3.4.18 – 04.12.2026
+
+Der Nutzer hat Version 0.3.4.18 im manuellen Abnahmetest erfolgreich abgenommen. Die genaue Zuordnung des praktisch getesteten Builds zu einem Git-Commit ist offen. Die oben genannte offene Laufzeitabnahme beschreibt den Stand vor der Nutzerabnahme. Messwerte zum tatsächlichen Gerätespeicher und das vollständige Einzelprotokoll sind im Repository weiterhin nicht dokumentiert.
+
+Die neuen Fälle im [Testplan](TESTPLAN.md) ergänzen die historischen Regressionstests. Dort sind auch die Lücken in den historischen Prüfnachweisen verzeichnet.
+
+## 0.3.4.19 – Testversion
+
+- F-004: Gemeinsamer Navigationsschutz für Hauptnavigation und Rückkehr zur Produktliste. Der bestehende Dialog schützt auch offene KI-Arbeitsdaten. Gespeichert wird über den vorhandenen validierten Produktpfad. Navigation folgt erst nach erfolgreicher Speicherung.
+- E-001: Modale Vorschau aus dem Originalbild für Listenthumbnails und Bildvorschauen in der Produktbearbeitung einschließlich Historie.
+- E-002: Die vorhandene Zurück-Schaltfläche bleibt beim Scrollen sichtbar und nutzt den gemeinsamen Navigationsschutz.
+- Technische Prüfung mit Playwright und Chromium unter Linux in getrennten Desktop- und mobilen Browserkontexten: 58 von 59 geplanten Prüfpunkten technisch bestanden, C-07 ohne native Bildschirmtastatur blockiert. Zusätzlich bestanden der Versionswechsel von 0.3.4.18 mit erhaltenem Testbestand, anschließender Offline-Neustart, erzwungener Schreibabbruch ohne Datenänderung und ZIP-Export. IndexedDB bleibt auf Schema 1.
+- Die manuelle Nutzerabnahme steht aus. F-004 bleibt bis dahin offen. Die mobile Emulation ersetzt keine Prüfung auf iPhone oder iOS Safari.
+
+### Lokale Korrekturprüfung zu 0.3.4.19
+
+- P-01: Der Editor wird beim endgültigen Verlassen synchron geschlossen. Während des asynchronen Listenabrufs bleibt die Hauptnavigation verfügbar. Ein verspäteter Abruf kann eine inzwischen verlassene Ansicht nicht überschreiben.
+- P-03: Laufende Bildprüfungen werden beim endgültigen Verlassen abgebrochen und ihre Ergebnisse durch die Prüfgeneration ungültig. Temporäre Bild-URLs werden freigegeben. „Weiter bearbeiten“ erhält die laufende Prüfung.
+- Erneute technische Prüfung in Desktop-Chromium und mobiler Emulation: 58 von 59 regulären Prüfpunkten bestanden, 0 fehlgeschlagen, C-07 blockiert. Alle 14 Zusatzprüfpunkte und P-02 bestanden. Datenintegrität, ZIP-Export und Offline-Neustart geprüft. App-Version 0.3.4.19 und IndexedDB-Schema 1 bleiben unverändert. Die manuelle Nutzerabnahme steht aus und F-004 bleibt offen.

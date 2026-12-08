@@ -1,5 +1,12 @@
 # Änderungshistorie
 
+## 0.3.4.20 · Lokaler Entwicklungsstand
+
+Build `0.3.4.20-b001`. Automatische Umgebungskennzeichnung, orange TEST-Kennzeichnung mit eigenen Installationssymbolen, Backup-Dateinamen und deklarative Herkunft im Format-1-Manifest sowie zentrale Versions- und Build-Angaben. Die vorhandene externe Ablagebestätigung und transaktionale Wiederherstellung bleiben bestehen. Der neue Service Worker wartet bei offenen App-Instanzen auf den regulären Wechsel. IndexedDB bleibt bei Schema 1.
+
+F-007 und F-008 bleiben offen. Nutzerabnahme, native iPhone-Prüfung, TEST-Snapshot und Produktivveröffentlichung stehen aus.
+
+
 Die Einträge dokumentieren den jeweiligen historischen Stand. Frühere OCR-Entscheidungen, Funktionen und Prüfungen beziehen sich auf die damals genannten Versionen. Die aktuelle Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md).
 
 ### 0.3.2 – Update 1
@@ -173,10 +180,25 @@ Die neuen Fälle im [Testplan](TESTPLAN.md) ergänzen die historischen Regressio
 - E-001: Modale Vorschau aus dem Originalbild für Listenthumbnails und Bildvorschauen in der Produktbearbeitung einschließlich Historie.
 - E-002: Die vorhandene Zurück-Schaltfläche bleibt beim Scrollen sichtbar und nutzt den gemeinsamen Navigationsschutz.
 - Technische Prüfung mit Playwright und Chromium unter Linux in getrennten Desktop- und mobilen Browserkontexten: 58 von 59 geplanten Prüfpunkten technisch bestanden, C-07 ohne native Bildschirmtastatur blockiert. Zusätzlich bestanden der Versionswechsel von 0.3.4.18 mit erhaltenem Testbestand, anschließender Offline-Neustart, erzwungener Schreibabbruch ohne Datenänderung und ZIP-Export. IndexedDB bleibt auf Schema 1.
-- Die manuelle Nutzerabnahme steht aus. F-004 bleibt bis dahin offen. Die mobile Emulation ersetzt keine Prüfung auf iPhone oder iOS Safari.
+- Zu diesem Zeitpunkt stand die manuelle Nutzerabnahme aus und F-004 war offen. Die mobile Emulation ersetzt keine Prüfung auf iPhone oder iOS Safari.
 
 ### Lokale Korrekturprüfung zu 0.3.4.19
 
 - P-01: Der Editor wird beim endgültigen Verlassen synchron geschlossen. Während des asynchronen Listenabrufs bleibt die Hauptnavigation verfügbar. Ein verspäteter Abruf kann eine inzwischen verlassene Ansicht nicht überschreiben.
 - P-03: Laufende Bildprüfungen werden beim endgültigen Verlassen abgebrochen und ihre Ergebnisse durch die Prüfgeneration ungültig. Temporäre Bild-URLs werden freigegeben. „Weiter bearbeiten“ erhält die laufende Prüfung.
-- Erneute technische Prüfung in Desktop-Chromium und mobiler Emulation: 58 von 59 regulären Prüfpunkten bestanden, 0 fehlgeschlagen, C-07 blockiert. Alle 14 Zusatzprüfpunkte und P-02 bestanden. Datenintegrität, ZIP-Export und Offline-Neustart geprüft. App-Version 0.3.4.19 und IndexedDB-Schema 1 bleiben unverändert. Die manuelle Nutzerabnahme steht aus und F-004 bleibt offen.
+- Erneute technische Prüfung in Desktop-Chromium und mobiler Emulation: 58 von 59 regulären Prüfpunkten bestanden, 0 fehlgeschlagen, C-07 blockiert. Alle 14 Zusatzprüfpunkte und P-02 bestanden. Datenintegrität, ZIP-Export und Offline-Neustart geprüft. App-Version 0.3.4.19 und IndexedDB-Schema 1 bleiben unverändert. Zum Zeitpunkt der Korrekturprüfung stand die manuelle Nutzerabnahme aus und F-004 war offen.
+
+
+### Fachliche Gesamtabnahme 0.3.4.19 – 05.12.2026
+
+F-004 und E-001 wurden ohne Feststellungen fachlich abgenommen. E-002 wurde mit drei vom Auftraggeber ausdrücklich akzeptierten Abweichungen abgenommen. Von 59 manuellen Prüfpunkten bestanden 56 uneingeschränkt. C-07, C-08 und C-09 wurden mit Abweichungen akzeptiert. Es gab keine freigabeblockierenden Fehler. Zum Zeitpunkt der fachlichen Abnahme stand die Produktivfreigabe noch aus. Der spätere Produktivrelease ist unten dokumentiert.
+
+Der abgenommene Buildstand und die Einzelentscheidungen sind im [Testplan](TESTPLAN.md#fachliche-gesamtabnahme-am-05122026) dokumentiert.
+
+### Produktivrelease 0.3.4.19 – 07.12.2026
+
+Vor der Veröffentlichung wurde eine vollständige Sicherung des Produktivbestands erstellt und extern gespeichert. Der Auftraggeber erteilte die ausdrückliche Produktivfreigabe. Die abschließende Sicherheitsprüfung bestand mit 8/8 Punkten.
+
+[PR #2](https://github.com/mabsam51/nutritrack/pull/2) wurde kontrolliert per Merge-Commit zusammengeführt und geschlossen. Der Merge-Commit `b77fa5f6a4cd881bb4c9bd68ab75ba7eef18d040` enthält denselben Dateibaum wie der freigegebene Entwicklungscommit `f208fbbe8b3adbfd99c8a6788ed64ccdea19ef8f`. Die Programmdateien entsprechen dem fachlich abgenommenen Quellcommit `1b5e4ad042b28df34110764e3f03f9f7bb2dd580`. IndexedDB bleibt auf Schema 1.
+
+Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/actions/runs/47645221075) veröffentlichte den Merge-Commit erfolgreich. Die bestehende Produktiv-PWA wurde erfolgreich auf 0.3.4.19 aktualisiert. Der Auftraggeber bestätigte am 07.12.2026 die [produktive Funktionsprüfung mit 14/14 bestandenen Fällen](TESTPLAN.md#produktive-funktionsprüfung-am-07122026) ohne Feststellungen. Der Release ist abgeschlossen. Die drei bei der fachlichen Gesamtabnahme akzeptierten Abweichungen bleiben dokumentiert.

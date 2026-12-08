@@ -28,9 +28,9 @@ Im Repository fehlen die vollständigen historischen Einzelprotokolle mit Testsc
 | EP-07 – Mobile Bedienung | EP-01 und EP-02 auf dem iPhone durchführen und Kamera, Fotomediathek sowie Dateien-App getrennt protokollieren. Auf Android und Desktop die verfügbaren Einstiegswege separat prüfen. | Die unterstützten Eingabewege, Speichervorgänge und Vorschauen funktionieren im jeweils geprüften Kontext. Einschränkungen werden mit Gerät, Browser und Dateiformat festgehalten. |
 | TB-01 – Historische Tagebuchwerte | Nach Verfügbarkeit des Tagebuchs einen Eintrag mit einem Nährwert-Snapshot anlegen. Das verknüpfte Produkt ändern, archivieren und dauerhaft löschen. Die historische Auswertung nach Neustart und ZIP-Rundlauf erneut prüfen. | Tagebucheintrag, historische Nährwerte und darauf beruhende Statistik bleiben unverändert. Bis zur Tagebuchimplementierung ist der Fall blockiert. |
 
-## Offene Prüfpunkte aus der technischen Bestandsaufnahme
+## Prüfpunkte aus der technischen Bestandsaufnahme
 
-Alle sechs Prüfpunkte sind offen. Die Einordnung gibt den Stand der Bestandsaufnahme wieder. Für die Fehlerbehebung besteht keine Freigabe. Die bestätigten historischen Fehler F-001 bis F-003 und ihre Schließungen stehen im [Changelog](CHANGELOG.md).
+Die Einordnung gibt den Stand der Bestandsaufnahme wieder. F-004 ist seit der manuellen Abnahme am 05.12.2026 fachlich abgenommen. F-005 bis F-009 bleiben offen und sind nicht zur Bearbeitung freigegeben. Die bestätigten historischen Fehler F-001 bis F-003 und ihre Schließungen stehen im [Changelog](CHANGELOG.md).
 
 | ID und Gegenstand | Einordnung | Prüfung und gegebenenfalls offene Entscheidung |
 | --- | --- | --- |
@@ -41,9 +41,9 @@ Alle sechs Prüfpunkte sind offen. Die Einordnung gibt den Stand der Bestandsauf
 | F-008 – Backup-Größenbegrenzung und Speicherbedarf | Technisches Risiko | Mit künstlichen Bildbeständen Archivgröße, entpackte Größe, Speicherbedarf sowie Export- und Restore-Ergebnis bei zunehmendem Umfang erfassen. Die aktuelle Restore-Grenze von jeweils 512 MiB für Archivgröße und entpackte Größe berücksichtigen. Gerätegrenzen und erwartetes Verhalten bei Überschreitung bleiben offen. |
 | F-009 – Konservative Löschsperre | Bewusst gewählte Übergangslösung, kein bestätigter Fehler | Mit isolierten Testdaten die Löschung bei leerem und bei nichtleerem abhängigen Store vergleichen. Die konservative Sperre bei nichtleerem Store entspricht der aktuellen Vorgabe. Die gezielte Referenzprüfung wird relevant, sobald die abhängigen Datenmodelle fachlich definiert sind. |
 
-## 0.3.4.19 – Geplante manuelle Abnahme
+## 0.3.4.19 – Manuelle Abnahme
 
-Alle 59 Fälle sind bis zum manuellen Durchlauf durch den Auftraggeber als **nicht ausgeführt** zu führen. Automatisierte Ergebnisse werden separat dokumentiert. F-004 bleibt bis zur erfolgreichen Nutzerabnahme offen.
+Die folgenden 59 Fälle halten die ursprünglichen Prüfkriterien fest. Das manuelle Abnahmeergebnis vom 05.12.2026 steht am Ende dieses Abschnitts. Die technischen Durchläufe dokumentieren den jeweiligen historischen Stand.
 
 ### Vorbereitung
 
@@ -134,7 +134,7 @@ Playwright mit Chromium 156 unter Linux, Desktop-Viewport 1120 × 840 und mobile
 | C-01 bis C-06, C-08 bis C-12 | Alle bestanden. |
 | C-07 | Blockiert. Native Bildschirmtastatur auf echtem Gerät erforderlich. |
 
-58 von 59 Fällen ausgeführt und bestanden, 0 fehlgeschlagen, 1 blockiert, 0 weitere nicht ausgeführt. Die manuelle Ausführung aller 59 Fälle steht aus.
+58 von 59 Fällen ausgeführt und bestanden, 0 fehlgeschlagen, 1 blockiert, 0 weitere nicht ausgeführt. Zum Zeitpunkt dieses technischen Durchlaufs stand die manuelle Ausführung aller 59 Fälle aus.
 
 Zusätzlich geprüft wurden die Rücknahme einer Bildzuordnung zum ursprünglichen Bild ohne Rückfrage, fokussierte Felder und modale Dialoge bei sichtbarer Editorleiste, Originalvorschau eines noch ungespeicherten Nährwertbilds, Archivvorschau bei Größenwechsel, Escape als Abbruch des Schutzdialogs und unveränderte Daten bei erzwungenem IndexedDB-Schreibabbruch. Ein isolierter Versionswechsel von 0.3.4.18 auf 0.3.4.19 erhielt Produkte, Nährwerte, Herkunft, Portionsgewicht, Originalbilder, Bildversionen und Einstellungen. Offline-Neustart, Service-Worker-Cachewechsel, ZIP-Export und die Prüfung auf unerwartete JavaScript- und Konsolenfehler waren erfolgreich.
 
@@ -163,4 +163,98 @@ Erneuter regulärer Durchlauf in beiden Ansichten: A-01 bis A-33, B-01 bis B-14,
 
 ZIP-Export, Offline-Neustart nach Service-Worker-Aktivierung und der isolierte Versionswechsel von 0.3.4.18 auf den korrigierten Stand bestanden. Das IndexedDB-Schema blieb auf Version 1. Produkte, Nährwerte, Herkunft, Portionsgewicht, Originalbilder, Bildversionen und Einstellungen blieben beim Versionswechsel erhalten.
 
-Die manuelle Nutzerabnahme steht aus. F-004 bleibt offen. Für die spätere Geräteprüfung einen frischen Test-Browserkontext oder eine separate Test-Origin nutzen, wenn am Gerät bereits ein früherer Build mit derselben App- und Cache-Version installiert war.
+Zum Zeitpunkt der technischen Korrekturprüfung standen die manuelle Nutzerabnahme und die fachliche Abnahme von F-004 aus. Für eine erneute Geräteprüfung einen frischen Test-Browserkontext oder eine separate Test-Origin nutzen, wenn am Gerät bereits ein früherer Build mit derselben App- und Cache-Version installiert war.
+
+
+### Fachliche Gesamtabnahme am 05.12.2026
+
+Abgenommen wurde der Snapshot `9bfe0185505ab93deccd856acaefbea1bb0dbcde` aus `nutritrack-testing/nutritrack` mit dem Git-Tree `aca3a9a5f6b563e9a44e9baf5837661222f7cbd5`. Der zugehörige Quellcommit ist `1b5e4ad042b28df34110764e3f03f9f7bb2dd580`.
+
+| Gruppe | Zeitpunkt | Manuelles Ergebnis |
+| --- | --- | --- |
+| F-004 | 05.12.2026, 12:28 Uhr | A-01 bis A-33: 33/33 uneingeschränkt bestanden. Keine Feststellungen. Fachlich abgenommen. |
+| E-001 | 05.12.2026, 18:14 Uhr | B-01 bis B-14: 14/14 uneingeschränkt bestanden. Keine Feststellungen. Fachlich abgenommen. |
+| E-002 | 05.12.2026 | C-01 bis C-06 und C-10 bis C-12: 9 uneingeschränkt bestanden. C-07 bis C-09: 3 ausdrücklich akzeptierte Abweichungen. Fachlich abgenommen mit Abweichungen. |
+
+**Gesamtergebnis:** 59 bewertet, 56 uneingeschränkt bestanden, 3 Abweichungen ausdrücklich durch den Auftraggeber akzeptiert. Keine freigabeblockierenden Fehler. Fachliche Gesamtabnahme erteilt. Die anschließende Produktivfreigabe und Veröffentlichung sind im [Changelog](CHANGELOG.md#produktivrelease-03419--07122026) dokumentiert.
+
+| Kennung | Prüfpunkt | Akzeptierte Feststellung |
+| --- | --- | --- |
+| E-002-A01 | C-07 | Bei eingeblendeter nativer iPhone-Tastatur verschwindet die Zurück-Schaltfläche zeitweise beziehungsweise lässt sich beim Scrollen verschieben. Nach dem Schließen der Tastatur erscheint sie wieder. |
+| E-002-A02 | C-08 | Die Zurück-Schaltfläche ist erst nach dem Schließen der Tastatur wieder erreichbar. Anschließend erscheint der Schutzdialog ordnungsgemäß. |
+| E-002-A03 | C-09 | Nach dem Schließen der Tastatur und dem Navigationsablauf ist das zuvor verwendete Eingabefeld nicht mehr aktiv. Die ursprüngliche Schreibmarkenposition wird nicht wiederhergestellt. Das Feld muss erneut angewählt werden. Die Erhaltung der Scrollposition wurde hierbei nicht erneut ausdrücklich bestätigt. |
+
+Der Auftraggeber akzeptiert diese drei Abweichungen für 0.3.4.19. Eine Nachbesserung vor der Produktivfreigabe ist dafür nicht erforderlich. Die technische Ursache ist offen. Die Beobachtungen belegen keine allgemeine iOS-Eigenschaft. Die ursprünglichen Prüfkriterien oben gelten als Referenz für eine spätere optionale Optimierung.
+
+### Technische Nachweise zur Testbereitstellung
+
+Die historischen automatisierten Ergebnisse bleiben maßgeblich für den damaligen Prüflauf: 58/59 regulär und 14/14 Korrekturprüfungen P-01 und P-03, zusammen 72/73. P-02 bestand separat. C-07 war in der Automatisierung blockiert. Die spätere Prüfung auf einem echten iPhone ist im manuellen Ergebnis mit akzeptierter Abweichung dokumentiert.
+
+| Zusätzlicher Nachweis | Ergebnis |
+| --- | --- |
+| Snapshot-Funktionstests | 13/13 bestanden |
+| Datentrennung | 6/6 bestanden |
+| PWA-Installationsprüfung | 13/13 bestanden |
+| Abnahmevorbereitung | 10/10 abgeschlossen |
+
+Die getrennten lokalen Datenspeicher auf Produktiv- und Test-Origin wurden praktisch geprüft. Die separate Test-PWA wurde installiert. Offline-Nutzung und Persistenz wurden erfolgreich geprüft. Die Adressen der beiden Systeme stehen in der [README](README.md).
+
+### Produktive Funktionsprüfung am 07.12.2026
+
+Der Auftraggeber führte die Prüfung nach der erfolgreichen Aktualisierung der bestehenden Produktiv-PWA auf 0.3.4.19 manuell durch. Geprüfter Produktivstand war der veröffentlichte Merge-Commit `b77fa5f6a4cd881bb4c9bd68ab75ba7eef18d040`.
+
+| ID | Prüfgegenstand | Ergebnis |
+| --- | --- | --- |
+| PR-01 | Versionsnummer | Bestanden |
+| PR-02 | Lebensmitteldatenbank | Bestanden |
+| PR-03 | Stichprobenprüfung der Nährwerte | Bestanden |
+| PR-04 | Portionsgewichte | Bestanden |
+| PR-05 | Produkt- und Nährwertbilder | Bestanden |
+| PR-06 | Bild- und Nährwerthistorien | Bestanden |
+| PR-07 | Vergrößerte Bildvorschau | Bestanden |
+| PR-08 | Dauerhaft sichtbarer Zurück-Button ohne eingeblendete Tastatur | Bestanden |
+| PR-09 | Schutz ungespeicherter Eingaben | Bestanden |
+| PR-10 | Datenintegrität nach Verwerfen | Bestanden |
+| PR-11 | Suche, Filter, Sortierung und Favoriten | Bestanden |
+| PR-12 | Offline-Funktion | Bestanden |
+| PR-13 | Neue vollständige Datensicherung nach Aktualisierung erstellt und extern gespeichert | Bestanden |
+| PR-14 | Datentrennung zwischen Test- und Produktivsystem | Bestanden |
+
+**Ergebnis:** 14/14 bestanden. Keine Feststellungen. Der Release ist abgeschlossen. PR-08 bezog sich auf die Bedienung ohne eingeblendete Tastatur. Die akzeptierten Abweichungen E-002-A01 bis E-002-A03 und der historische automatisierte Status von C-07 bleiben bestehen.
+
+## Kompakter Prüfplan für 0.3.4.20
+
+Nur isolierte Browserprofile und synthetische Lebensmittel, Bilder und ZIPs verwenden. Den alten Referenzstand für den Updatepfad auf derselben isolierten Origin starten, bevor auf den neuen Stand gewechselt wird. PRODs und TESTs Adressen in Browserautomation ausschließlich mit lokal ausgelieferten Dateien simulieren.
+
+| ID | Prüfung |
+| --- | --- |
+| T01 | Startseite mit Version, Build und Umgebung |
+| T02 | Kanonische PROD-Adresse |
+| T03 | Kanonische TEST-Adresse |
+| T04 | Loopback-DEV und UNKNOWN einschließlich falschem Host, Port oder Pfad |
+| T05 | PROD-Kopfbereich, App-Name und ursprüngliches Design |
+| T06 | TEST-Kennzeichnung auf allen fünf Hauptseiten |
+| T07 | TEST-Kennzeichnung und Zurück-Button im gescrollten Produkteditor |
+| T08 | Kennzeichnung im hellen und dunklen Design |
+| T09 | Manifest, App-Namen und Symbole. Native neue iPhone-Installation separat prüfen. |
+| T10 | ZIP-Namen je Umgebung, einschließlich erkennbarer Kollisionen |
+| T11 | Format-1-Manifest mit deklarativer Herkunft, Zeit, Version und Build |
+| T12 | Restore eines mit dem alten Programm erzeugten Format-1-ZIPs |
+| T13 | ZIP-Rundlauf mit dem neuen Stand |
+| T14 | Herkunftswarnungen und Zielumgebung |
+| T15 | Restore abbrechen und Bestand mit dem Ausgangszustand vergleichen |
+| T16 | Update von 0.3.4.19 mit vorhandenem Bestand |
+| T17 | Lebensmittel anlegen, bearbeiten und wiederfinden |
+| T18 | Synthetische KI-Antwort prüfen und ausgewählte Werte übernehmen |
+| T19 | Bildzuordnungen, Originalvorschau und Historien |
+| T20 | Navigationsschutz für ungespeicherte Eingaben |
+| T21 | Update, Offline-Start und Bildzugriff |
+| T22 | `NutriTrackDB`, Schema 1 und unveränderte 13 Stores |
+
+Der frühere genehmigte 100-Punkte-Plan zur umfangreicheren Konzeption ist historisch. Weder die damaligen Laborversuche noch der kompakte Prüfplan stellen eine vollständige Abnahme dieses historischen Plans dar. F-007 und F-008 bleiben offen. Die native iPhone-Prüfung und die manuelle Nutzerabnahme von 0.3.4.20 stehen aus.
+
+### Lokale technische Prüfung von Build b001
+
+Die Browserprüfungen T01–T15, T17–T20 und T22 liefen mit Chromium 156 und künstlichen Daten. PROD und TEST wurden für die Adressprüfungen mit lokal abgefangenen Anfragen nachgebildet. T16 und T21 liefen zusätzlich auf einer isolierten Loopback-Origin mit einem tatsächlichen Service-Worker-Wechsel von 0.3.4.19 auf b001. Vorläufe mit sofortigem Wiederöffnen trafen noch auf den alten Stand. Der gesonderte Lauf ließ den Worker-Wechsel nach dem Schließen ablaufen und prüfte den tatsächlich angezeigten Build, den erhaltenen Bestand und den Offline-Start mit Bild.
+
+Die Tests bestätigen die genannten Desktop-Szenarien. Safari-Installation, iPhone-Tastatur, Dateien-/Teilen-Dialog und Offline-Start auf dem nativen Gerät bleiben offen.

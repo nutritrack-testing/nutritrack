@@ -316,3 +316,202 @@ Die Prüfpunkte A-01 bis A-15 beziehen sich auf die lokale Entwicklung mit synth
 | A-15 | Offline-Caching, Theme, Umgebungskennzeichnung und responsive Darstellung |
 
 Der lokale Playwright-Lauf in Chromium 156 mit synthetischen Daten bestand alle 15 Prüfpunkte. Das Update lief von 0.3.4.20 auf b001 über Service Worker auf derselben isolierten Origin. Für die Persistenzprobe wurde vor dem Wechsel der Settings-Schlüssel mit einem synthetischen Wert belegt. Ein separat vorab erzeugtes Format-1-Archiv ohne diesen Schlüssel prüfte den Standard-Fallback. Der Lauf erzeugte ein neues ZIP per UI, öffnete es mit dem vorhandenen Restore-Validator und spielte es zurück. TEST- und PROD-Adressprüfungen verwendeten lokal ausgelieferte Dateien unter den jeweils nachgebildeten Origins. Der Offline-Neustart und die schmale 320-Pixel-Ansicht wurden in Chromium geprüft. Native Geräteprüfungen und Veröffentlichung sind offen.
+
+## Prüfbilanz und Release-Abnahme 0.3.5.2-b001
+
+Fachliche Gesamtabnahme, Produktivfreigabe und produktiver Release-Abschluss erfolgten am **14.12.2026**.
+
+| Prüfphase | Ergebnis | Nachweis |
+| --- | --- | --- |
+| Automatisierte Chromium-Prüfung | 15/15 | Playwright in Chromium 156, synthetische Daten, darunter Update und Format-1-Rundlauf. |
+| Technische Abschlussprüfung | 10/10 | Lokaler Diff, Quellcode, Referenzintegrität und Aussagekraft des vorhandenen Browserlaufs. |
+| Gezielte Zusatzprüfungen | 2/2 | Vollständiger Offline-Prompt unter lokal nachgebildetem Pfad `/nutritrack/`. Entwurfserhalt bei abgelehnter Listenrückkehr, Backup-Erstellung und Öffnen des Restore-Bereichs. |
+| TEST-Bereitstellungsprüfung | 12/12 | Elf Browser-Funktionsprüfungen am tatsächlichen Pages-Artefakt und eine lesende GitHub-Repository-Kontrolle. |
+| Praktische iPhone-Abnahme | 15/15 | Vom Anwender gemeldete manuelle Prüfung auf dem Live-TEST-System. |
+| Produktiver Funktionstest | 10/10 | Vom Anwender gemeldete manuelle Prüfung der veröffentlichten PROD-Anwendung. |
+| **Gesamt** | **64/64** | Unterschiedliche Prüfverfahren mit teilweise überlappenden Prüfinhalten. |
+
+Keine bestätigten Fehler oder akzeptierten Abweichungen innerhalb dieser sechs Phasen. Die historischen technischen IDs und die unten aufgeführten IDs der manuellen Abnahmen gehören zu verschiedenen Prüfphasen. Die manuellen Ergebnisse stammen vom Anwender.
+
+### TEST-Bereitstellung
+
+- Entwicklungsbranch `develop/0.3.5.2`, Entwicklungscommit `92c9a5eec251f27ea28089089433f77573fe1a8f`. TEST-Snapshot `e8c7a34a3604a8609a13397236bf5704d7d125eb`. Beide haben Git-Tree `ca76e5189e90b51223aa6d7dc378a0c4c4a4d1d3`.
+- Datenschutzprüfung der 32 versionierten Dateien ohne Auffälligkeiten. Der Snapshot wurde mit der neutralen Rollenidentität NutriTrack Snapshot erstellt. Die Quellhistorie wurde nicht in das öffentliche TEST-Repository übertragen.
+- [Pages-Workflow 49270511448](https://github.com/nutritrack-testing/nutritrack/actions/runs/49270511448) erfolgreich. Pages-Artefakt `16741884697`, 25 Laufzeit- und Referenzdateien bytegleich zum freigegebenen Stand.
+- Direkter HTTPS-Zugriff aus der damaligen Codex-Sitzung war am Netzwerkproxy mit HTTP 403 blockiert. Die elf Funktionsprüfungen liefen deshalb mit dem tatsächlichen Pages-Artefakt unter lokal nachgebildeter TEST-Origin, einem isolierten Chromium-Profil und synthetischen Daten. Der nachfolgende praktische iPhone-Test bestätigte den Live-Betrieb.
+
+### Praktische iPhone-Abnahme am 14.12.2026
+
+| ID | Prüfgegenstand | Anwenderergebnis |
+| --- | --- | --- |
+| A-01 | Version und Umgebung | Bestanden |
+| A-02 | Datenerhalt | Bestanden |
+| A-03 | Zugang und Navigation | Bestanden |
+| A-04 | Standardprompt | Bestanden |
+| A-05 | Zwischenablage | Bestanden |
+| A-06 | Individuelle Promptbearbeitung | Bestanden |
+| A-07 | Navigationsschutz und Tastatur | Bestanden |
+| A-08 | Standardprompt wiederherstellen | Bestanden |
+| A-09 | Backup und externe Ablage | Bestanden |
+| A-10 | Wiederherstellung | Bestanden |
+| A-11 | Manuelle Markenerfassung | Bestanden |
+| A-12 | KI-Markenauswahl | Bestanden |
+| A-13 | Schutz bestehender Angaben | Bestanden |
+| A-14 | Offline und Darstellung | Bestanden |
+| A-15 | PROD-Kontrolle | Bestanden |
+
+15/15 bestanden. Keine Bemerkungen. Fachliche Gesamtabnahme am 14.12.2026 erteilt.
+
+### Produktiver Funktionstest am 14.12.2026
+
+Der Anwender bestätigte vor dem Merge die vollständige externe Sicherung von PROD 0.3.4.20-b001, deren Ablage und Überprüfung sowie seine ausdrückliche Genehmigung für den Merge von PR #6 und die produktive Veröffentlichung. Zielcommit `0eb72de0a5d0d8a3d96c1eaa9207e1c8830f578b` hat denselben Git-Tree wie der freigegebene Entwicklungsstand. Der zugehörige [Pages-Workflow 49274409803](https://github.com/mabsam51/nutritrack/actions/runs/49274409803) wurde erfolgreich abgeschlossen. TEST blieb unverändert.
+
+| ID | Prüfgegenstand | Anwenderergebnis |
+| --- | --- | --- |
+| P-01 | Version | Bestanden |
+| P-02 | PROD-Umgebung | Bestanden |
+| P-03 | Lebensmittelbestand | Bestanden |
+| P-04 | Bilder und Historien | Bestanden |
+| P-05 | KI-Massenerfassung | Bestanden |
+| P-06 | Zwischenablage | Bestanden |
+| P-07 | Marke / Hersteller | Bestanden |
+| P-08 | Datensicherung | Bestanden |
+| P-09 | Externe Ablage | Bestanden |
+| P-10 | Offline-Neustart | Bestanden |
+
+10/10 bestanden. Keine Bemerkungen. Eine erneute produktive Wiederherstellung wurde bewusst ausgelassen, da der Restore bereits in TEST erfolgreich abgenommen war. Produktive Gesamtabnahme und Release-Abschluss am 14.12.2026.
+
+### Zusatztest G-001 – Gemini
+
+**14.12.2026, teilweise erfolgreich und technisch eingeschränkt.** Grundlage ist der vorliegende Gemini-Bericht zur konkreten Sitzung mit dem universellen Prompt 1.1, einem Produktbild, einem Nährwertbild desselben Produkts und einem vorhandenen TEST-ZIP.
+
+- **Laut Bericht ausgeführt:** selbstständiger Ablaufstart, Prüfung der eigenen Fähigkeiten, Zuordnung der Bilder, Unterscheidung von Marke und Hersteller, strukturierte Extraktion einschließlich zusätzlicher Nährwerte und Portionsgröße, `null` für nicht deklarierte Werte, Plausibilitätsprüfung und kontrollierte Anwenderauswahl. Gemini legte die technischen Einschränkungen offen.
+- **In dieser Sitzung nicht ausführbar:** vollständiges Auslesen der ZIP-JSON-Dateien, formale Manifestprüfung, vollständige Duplikatprüfung, Prüfung der Originalbytes und SHA-256-Hashes, Konsistenzprüfung der Zähler, ZIP-Erstellungsskript sowie Erstellung und unabhängige Validierung eines neuen Backups. Eine Wiederherstellung eines Gemini-Archivs fand nicht statt.
+- **Fachlicher Hinweis:** Der deklarierte Salzwert auf 100-g-Basis bleibt maßgeblich. Eine qualifizierte Angabe von weniger als 0,01 g je Portion darf ihn nicht ersetzen. Eine unabhängige Prüfung der extrahierten Werte anhand der Originalbilder durch die Projektleitung fand nicht statt.
+
+Die Einschränkung gilt für die verwendete Sitzung. G-001 ergab keinen festgestellten NutriTrack-Programmfehler und keinen Freigabeblocker. Eine Änderung am universellen Prompt ist nicht erforderlich. Eine vollständige Anbieterfreigabe für Gemini wurde nicht erteilt. ChatGPT und Claude bleiben die praktisch erfolgreich geprüften Anbieter für den vollständigen ZIP-Arbeitsablauf. G-001 ist **nicht in 64/64 eingerechnet**.
+
+### Verbleibende Einschränkungen für 0.3.5.2
+
+F-007 und F-008 bleiben bewusst zurückgestellt. Native Android-Prüfungen und Lasttests mit sehr großen Bildbeständen stehen aus. Die Grenze von 512 MiB gilt sowohl für das komprimierte als auch für das entpackte Archiv. Die Verfügbarkeit geeigneter Datei- und Code-Ausführungswerkzeuge hängt vom Anbieter und der konkreten Sitzung ab. Diese Einschränkungen wurden für 0.3.5.2 nicht als Freigabeblocker bewertet.
+
+## Arbeitsschritt A 0.3.5.4-b001
+
+Die fachliche Gesamtabnahme 0.3.5.3 wurde am 14.12.2026 für G-01 bis G-06 ohne Bemerkungen als bestanden gemeldet. Die technische Vorprüfung 0.3.5.4 ergab vier bestandene und sechs mit Einschränkung bestandene Prüfpunkte.
+
+Für Arbeitsschritt A wird ein isoliertes Chromium-Profil mit synthetischen Testdaten und lokalem Server eingesetzt. Die native Abnahme auf dem iPhone folgt gesondert.
+
+| ID | Prüfkriterium |
+|---|---|
+| A-01 | Anzeige, Build-ID und Service-Worker-Cache stimmen überein. |
+| A-02 | Neue Produktbilder nutzen das konfigurierte Produktprofil. |
+| A-03 | Neue Nährwertbilder nutzen das konfigurierte Nährwertprofil. |
+| A-04 | Auflösung, Seitenverhältnis und Schutz vor Vergrößerung prüfen. |
+| A-05 | EXIF-Orientierung sowie Entfernung eingebetteter Kamera- und GPS-Metadaten bei Neukodierung prüfen. |
+| A-06 | Gültige Originale bei ungeeigneter oder fehlgeschlagener Optimierung erhalten. |
+| A-07 | Beide Fassungen vergrößern, Größen vergleichen und das Original zur Speicherung auswählen. |
+| A-08 | JPEG, PNG, WebP, Transparenz und beschädigte Dateien prüfen. |
+| A-09 | Individuelle Profile, Deaktivierung und Standardwerte prüfen. |
+| A-10 | Einstellungen nach Neustart und Restore prüfen. |
+| A-11 | SHA-256 der Originalbytes unabhängig vergleichen, auch bei gleich großen Originalen mit verschiedenen Bytes. Optimierungskennzeichnung prüfen. |
+| A-12 | Dateiname, MIME-Typ, Größe und Blob abgleichen. |
+| A-13 | Bilder und Historien bei Aktualisierung und Speicheranalyse bytegleich vergleichen. |
+| A-14 | Historie, Zähler und aktuelle Referenzen bei regulärer Bildersetzung prüfen. |
+| A-15 | Leeren Bestand, eindeutige Bildzuordnungen und auffällige Referenzen auswerten. |
+| A-16 | Warnschwellen mit synthetischen Werten direkt unter und auf 70 %, 90 % und 100 % prüfen. |
+| A-17 | Optimierte Bilder mit optionalen Metadaten exportieren und über den bestehenden Sicherheits- und Restore-Ablauf wiederherstellen. |
+| A-18 | Backup ohne neue Bildmetadaten und ohne neue Einstellungen wiederherstellen. |
+| A-19 | Offline-Neustart und vergrößerte Bildvorschau prüfen. |
+| A-20 | Entwurf bei verzögerter Bildverarbeitung verwerfen und auf unbeabsichtigte Änderungen prüfen. |
+| A-21 | Light-/Dark-Modus, 320-px-Ansicht und Umgebungserkennung prüfen. |
+| A-22 | Lebensmittelerfassung, KI-Einzelimport und KI-Massenerfassung einschließlich Prompt 1.1 prüfen. |
+| A-23 | Datenbankname, Schema-Version, Stores und Backup-Format abgleichen. |
+| A-24 | Umfang prüfen. E-011, E-013, Prompt 1.1 und seine Datenspezifikation bleiben unverändert. |
+
+Native Kamera- und Mediathek-Einstiege, echtes HEIC/HEIF, die Lesbarkeit realer Etiketten und der tatsächliche Speicherverbrauch auf dem iPhone bleiben separat zu prüfen.
+
+**Technischer Stand.** Chromium 156.0.8078.79 bestätigte A-01 bis A-23 im ausgeführten synthetischen Umfang. A-24 wurde per Git-Diff und Quellcodeprüfung bestätigt. Die Umgebungstests für TEST und PROD nutzten lokal erfüllte Antworten mit der jeweiligen Origin. Das isolierte Update von 0.3.5.2-b001, die Speicheranalyse und die Bildersetzung erhielten die vorhandenen Bildbytes und Historien. Der vollständige Restore wurde mit einem neu exportierten Format-1-Archiv und einem Format-1-Archiv des Altstands über die vorhandenen Sicherheitsabfragen ausgeführt. Eine gezielte Wiederholung prüfte die bestätigte Übernahme eines abweichenden KI-Nährwerts sowie die Bildoptimierung nach Offline-Neustart. Die native Abnahme steht aus.
+
+## Korrekturprüfungen 0.3.5.4-b002
+
+Chromium 156.0.8078.79, isolierte lokale Browserprofile und synthetische Bild- und Datenbankproben. K-14 erfolgte anhand des vollständigen Git-Diffs und des gesicherten Arbeitsstands b001.
+
+| ID | Ergebnis |
+|---|---|
+| K-01 | Bestanden. Fehler unter b001 reproduziert. Dieselben transparenten PNG-Bytes wurden unter b002 als PNG mit unveränderten Bytes und passendem SHA-256 abgelegt. |
+| K-02 | Bestanden. JPEG ohne deklarierten MIME-Typ sowie PNG und WebP mit abweichender Deklaration korrekt erkannt. |
+| K-03 | Bestanden. Originalübernahme mit aktiver und deaktivierter Optimierung, korrekte Bildmetadaten und bytegleiche Übernahme. Transparenz zusätzlich im dekodierten WebP überprüft. |
+| K-04 | Bestanden. Beschädigtes JPEG und Datei ohne erkennbare Bildsignatur abgewiesen. |
+| K-05 | Bestanden. Wiederholtes Umschalten, Wahl beider Fassungen und simulierter Ausfall der SHA-256-Berechnung geprüft. |
+| K-06 | Bestanden. Leere und reguläre Historien unterschiedlicher Länge ohne falsche Zyklusmeldung, einschließlich einer Kette mit 25.000 Datensätzen. |
+| K-07 | Bestanden. Selbstreferenz, Zweier- und Dreierzyklus sowie hineinführende Ketten erkannt. Fehlende und typfalsche Vorgänger separat ausgewiesen. |
+| K-08 | Bestanden. Vorher-Nachher-Vergleich einschließlich SHA-256 der Bildbytes und historischer Verknüpfungen nach der Speicheranalyse. |
+| K-09 | Bestanden. Einmalige Bilanzierung der Bildbytes bei Mehrfachverweisen und auffälligen Zuordnungen. |
+| K-10 | Bestanden. Ein vollständiger lesender Snapshot beim gemeinsamen Menüaufbau gemessen. |
+| K-11 | Bestanden. Expliziter erneuter Snapshot zeigte geänderten Bestand. Ein gezielt verzögertes Ergebnis wurde nach Verlassen des Menüs verworfen. |
+| K-12 | Bestanden. Altes und neues Format-1-Archiv über den bestehenden Sicherheits- und Restore-Dialog wiederhergestellt. Bildbytes und zyklische Verknüpfungen blieben nach Restore identisch. Beide 512-MiB-Grenzen sind im unveränderten Validator belegt. |
+| K-13 | Bestanden. Build und Cache b002 einschließlich beider neuer Module, Offline-Neustart und Speicherverwaltung geprüft. |
+| K-14 | Bestanden. Ausschließlich F-010 bis F-012 und zugehörige Build-/Dokumentationsänderungen hinzugekommen. Keine Migration und keine Umsetzung von E-011 oder E-013. KI-Referenzdateien unverändert. |
+
+P-02, P-04, P-07 und P-09 bestehen im geprüften synthetischen Desktop-Umfang. Native Kamera-/Mediathek-Einstiege, echtes HEIC/HEIF und der Speicherbedarf auf dem iPhone bleiben offen. F-007 und F-008 bleiben offen. Betroffene zyklische Historien müssen von einer späteren Bestandsoptimierung ausgeschlossen werden. Eine Anwenderabnahme oder Veröffentlichung von b002 hat nicht stattgefunden.
+
+## Arbeitsschritt B 0.3.5.4-b003
+
+Die Bestandsoptimierung bleibt am Sicherheitshaltepunkt gesperrt. Die folgenden Resultate trennen Produktionspfade, isolierte Machbarkeitsexperimente und Promptprüfung. Tests liefen in Chromium 156.0.8078.79 auf Loopback mit synthetischen Daten. Es gab keinen externen KI-Lauf.
+
+| ID | Ergebnis und Methode |
+|---|---|
+| B-01 | Eingeschränkt. Sichtbarer Sperrhinweis in der Speicherverwaltung und bestehende lesende Analyse praktisch geprüft. Ein Bedienablauf zum Start der Bestandsoptimierung ist offen. |
+| B-02 | Eingeschränkt. Browserprüfung auf bytegleiche Bilder bei Start, Navigation und Neustart. Quellcodeprüfung auf fehlenden automatischen Schreibpfad bei Einstellungen und Restore. Das isolierte Update b001 → b003 erhielt Bildbytes und individuellen Prompt. Ein erstes sofortiges Wiederöffnen während eines separaten Update-Versuchs erreichte b003 innerhalb von 30 Sekunden nicht. |
+| B-03, B-04, B-05 | Gesperrt. Der E-011-Sicherungsablauf, externe Ablagebestätigung und seine Fehlerpfade sind nicht integriert. Der bestehende Format-1-Validator wurde separat ausgeführt. |
+| B-06 | Gesperrt. Ein atomarer Vergleich des gesamten gesicherten Bestands mit dem aktuellen Exportbestand einschließlich eigener bereits übernommener Änderungen ist nicht nachgewiesen. |
+| B-07, B-08, B-09 | Gesperrt. Keine produktive Verarbeitung vorhandener Produkt-, Nährwert- oder Historienbilder. |
+| B-10, B-11 | Eingeschränkt. Bestehende lesende Zyklus- und Referenzdiagnose ist vorhanden. Eine Auswahl für irreversible Schreibvorgänge ist nicht freigeschaltet. |
+| B-12, B-13, B-14 | Gesperrt für E-011. Im synthetischen Versuch mit einem neuen Bild wurden Formatkonsistenz und Hashmetadaten über Format 1 nachgewiesen. |
+| B-15 | Nur Experiment. Asynchrones Blob-Lesen mit späterem Task führte zu `TransactionInactiveError`. Synchroner Bytevergleich im Dedicated Worker erlaubte in der isolierten Testdatenbank die Prüfung und Ersetzung in einer Transaktion. |
+| B-16 | Nur Experiment. Gleich große byteverschiedene Blobs bei identischen üblichen Metadaten führten zum Abbruch. |
+| B-17 | Nur Experiment. Gelöschter Datensatz, geänderter Vorgänger und geänderte Produktreferenz blockierten den Schreibvorgang. |
+| B-18 | Nur Experiment. Expliziter Abbruch nach Einreihen des Put ließ die vorherigen Bytes und den Vorgänger unverändert. |
+| B-19, B-20, B-21 | Gesperrt. Keine aktive Verarbeitung, Fortschritts- oder Abbruchsteuerung und keine Ergebnisbilanz für E-011. |
+| B-22 | Gesperrt für die Bestandsoptimierung. Ein synthetisch ergänztes Archiv mit optimiertem Neubild wurde exportiert und mit dem vorhandenen Restore-Validator eingelesen. |
+| B-23 | Bestanden. Altarchiv ohne neue Bildmetadaten nach bestehendem Sicherungs- und Restore-Ablauf in b003 wiederhergestellt, Bildbytes und Datensätze verglichen. |
+| B-24 | Bestanden. Prompttext und Datenspezifikation geprüft. Die lokale Oberfläche und der Offline-Cache lieferten den vollständigen Referenztext 1.2. |
+| B-25 | Textprüfung bestanden. Erlaubte numerische Profilwerte, Standards und feldweiser Rückfall mit dem Quellcode abgeglichen. |
+| B-26 | Textprüfung und deterministischer Teilversuch bestanden. Originalhash unabhängig nachgerechnet, vom Ausgabehash unterschieden und Produkt-/Typbindung geprüft. |
+| B-27 | Textprüfung und synthetischer ZIP-Versuch bestanden. Drei vorhandene Datensätze und ihre Bildbytes blieben beim Hinzufügen eines neuen Bilds gleich. |
+| B-28 | Textprüfung bestanden. Rückfall auf ein gültiges Original bei fehlender Optimierung, Sperre bei fehlenden übrigen Fähigkeiten und beide Restore-Grenzen geprüft. |
+| B-29 | Bestanden. Individuellen Text geladen, mit dem bestehenden Backup gesichert und wiederhergestellt. Bestätigtes Zurücksetzen stellte exakt Prompt 1.2 her. |
+| B-30 | Bestanden in Chromium. Cache b003, Offline-Neustart, Standardprompt und Speicherverwaltung bei 320 px sowie Light/Dark geprüft. |
+| B-31 | Eingeschränkt. Automatische Neuoptimierung und Formatkorrektur offline praktisch geprüft. Backup und Restore wurden gezielt ausgeführt. Einzelprodukt-KI, Navigationsschutz, Zyklenerkennung und gemeinsame Speicheranalyse wurden gegenüber dem akzeptierten Stand im Diff geprüft. |
+| B-32 | Bestanden. Quellcode- und Git-Prüfung sowie tatsächliche Format-1-Validierung mit zwölf exportierten Stores. Datenbankdefinition mit 13 Stores und Version 1, Restore-Validator, Backup-Erzeugung und Sicherheitsabfragen unverändert. |
+
+Der synthetische Neubildversuch reduzierte 3.882.484 Byte auf 25.498 Byte. Das ist keine Messung einer Bestandsoptimierung. Die Worker-Experimente nutzten zwei unabhängige Verbindungen zu einer kleinen synthetischen Datenbank. Sie belegen weder atomare Gleichheit mit einem validierten Vollbackup über alle exportierten Stores noch Lastgrenzen, Abbruch nach mehreren Bildoptimierungen oder Safari-Kompatibilität. Native iPhone-Prüfungen mit HEIC/HEIF, Kamera und Mediathek, realen Nährwertetiketten, Speicherbelastung und Mehrinstanzverhalten bleiben offen. F-007 und F-008 bleiben offen.
+
+## Abschlusskontrolle 0.3.5.4-b004
+
+Der Auftraggeber stellte E-011 am 14.12.2026 zurück. Der lokale Releaseumfang enthält E-009, E-010, E-012, E-013 und E-014. Die direkte Bestandsoptimierung wird nicht weiterverfolgt. Das Ernährungstagebuch 0.4.1 bleibt der nächste funktionale Abschnitt.
+
+### Erhaltene Machbarkeitsbefunde zu E-011 und Abschlussprüfung E-013
+
+- B1b bleibt der bevorzugte spätere Ansatz: Ein validiertes und extern gesichertes Originalbackup dient als Quelle für eine separat optimierte Kopie. Der isolierte synthetische Versuch erzeugte und validierte beide Archive und stellte die optimierte Kopie über die bestehende Restore-Oberfläche wieder her. Das ZIP sank von **12.721.832 auf 219.726 Byte (98,27 %)**. Die laufende Datenbank blieb während der Kopieerzeugung unverändert. Der Prototyp gehört nicht zur Anwendung.
+- M-17 belegte das Überschreiben einer neueren Einstellung aus einem zweiten Fenster durch den bestehenden Restore nach Sicherungsbestätigung. M-18 bestätigte experimentell, dass ein transaktionaler Vergleich über alle zwölf Export-Stores die getesteten konkurrierenden Änderungen vor dem Ersetzen abfängt. Integration, Skalierung und native Safari-/PWA-Prüfung fehlen. Eine spätere Übernahme ist gemeinsam mit F-007 zu beurteilen. F-008 bleibt offen.
+- Die E-013-Abschlussprüfung bestätigte die reguläre Bedienung, das Kopieren und die Offline-Verfügbarkeit von Prompt 1.2 sowie den synthetischen Format-1-Archivversuch. F-013 bis F-015 beheben das unvollständige Bildbeispiel, die Mehrdeutigkeit der Referenzregeln und die falsche Versionsangabe zum Einzelprodukt-Prompt. Das vorläufige Weiterlaufen des alten Builds bei einem wartenden Service Worker entsprach im Versuch dem bestehenden Lebenszyklus. Eine b003-Regression wurde nicht nachgewiesen. Eine praktische Anbieterprüfung steht aus.
+
+### Gezielte Prüfungen für b004
+
+Chromium 156.0.8078.79, isoliertes lokales Browserprofil, synthetische Produkt- und Nährwertbilder. Die Text- und Diff-Prüfungen wurden separat durchgeführt.
+
+| ID | Ergebnis und Methode |
+|---|---|
+| R-01 | Bestanden. Speicherverwaltung im Browser geöffnet und fehlenden E-011-Bereich geprüft. Der Diff enthält ausschließlich die Entfernung des Sperrhinweises, ohne Schreibpfad. |
+| R-02 | Bestanden. Zyklus samt hineinführender Bildkette angezeigt, Speicheranalyse aktualisiert und Datensätze einschließlich Bildbytes vor und nach der Analyse verglichen. Warnstufen unmittelbar unter und auf 70 %, 90 % und 100 % mit synthetischen Werten geprüft. |
+| R-03 | Bestanden. Neues Bildbeispiel als JSON geparst, 64-stelligen Hexwert und eindeutige Kennzeichnung außerhalb des JSON geprüft. Die als Original gespeicherte Fassung enthält kein Optimierungsobjekt. |
+| R-04 | Bestanden. Prompt und Datenspezifikation abgeglichen. In einem autorisierten synthetischen Speicherlauf wurden zwei neue Bildversionen erzeugt. Aktive Referenzen, Vorgänger und Zähler wurden in IndexedDB und stichprobenartig im validierten Format-1-Backup geprüft. Die bisherigen Bilddatensätze und ihre Bytes blieben gleich. |
+| R-05 | Bestanden. Einzelprodukt-Prompt 1.3 und Massenerfassungsprompt 1.2 abgeglichen. `js/ai-label.js` ist unverändert. |
+| R-06 | Bestanden. Oberfläche und Zwischenablage mit dem vollständigen Referenztext verglichen. Text nach Offline-Neustart erneut abgeglichen. |
+| R-07 | Bestanden. Individuellen Text gespeichert und nach Neustart geladen. Abgelehnter Reset erhielt den Text, bestätigter Reset stellte den korrigierten Standard vollständig wieder her. |
+| R-08 | Bestanden. Neues Produktbild wurde von der Anwendung optimiert. Beim Nährwertbild wurde das Original gewählt und per SHA-256 bytegleich bestätigt. |
+| R-09 | Bestanden. Buildanzeige, Cache b004, gecachter Prompt und erfolgreicher Offline-Neustart geprüft. Update-Verfahren, Manifest-Identitäten und Umgebungserkennung sind unverändert. |
+| R-10 | Bestanden. Vollständigen Änderungsstand einschließlich unversionierter Module gegen b003 abgeglichen. Datenbankschema, Export- und Restorefunktionen, beide 512-MiB-Grenzen und die Einzelprodukt-KI sind unverändert. |
+
+Native iPhone-Prüfungen, reale Anbieterprüfung, Anwenderabnahme und Veröffentlichung stehen aus.

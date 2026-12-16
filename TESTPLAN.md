@@ -551,6 +551,95 @@ Die separat ausgewiesene Anwenderabnahme von 0.3.5.4-b004 erreichte 15/15 und wi
 
 E-011 schützt die Übernahme vor zwischenzeitlichen Datenänderungen. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen. Android und extreme Speicherbelastungen wurden nicht praktisch geprüft. Die Reduktion der Bildbytes um 98,60 % bezieht sich ausschließlich auf synthetische Testbilder. Eine zahlenmäßige Protokollierung der tatsächlichen Ersparnis auf dem iPhone liegt nicht vor.
 
+## Gesamtanwenderabnahme 0.4.1-b005
+
+0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet.
+
+| Bereich | Inhalt | Abschluss | Bestanden |
+|---|---|---|---:|
+| U-B005-01 | Versionswechsel und Bestandsschutz | 15.12.2026 | 8/8 |
+| U-B005-02 | Aktualisierungsfunktion und Statusmeldungen | 15.12.2026 | 9/9 |
+| U-B005-03 | Maßeinheiten und Warnhinweise | 15.12.2026 | 9/9 |
+| U-B005-04 | KI-Produkteinzelerfassung | 16.12.2026 | 10/10 |
+| U-B005-05 | KI-Massenprodukterfassung | 16.12.2026 | 13/13 |
+| **Gesamt** | **5/5 Prüfbereiche** | | **49/49** |
+
+U-B005-01 deckte U-B003-01 vollständig ab. Die damalige Unterbrechung bei 3/8 bleibt dokumentiert. Es ist keine Abnahme mehr offen.
+
+Mit Claude bestätigte der Anwender den Einzelprodukt-Standardprompt 1.4 und den Massenprodukt-Standardprompt 1.3 praktisch. Produktspezifische Maßeinheiten, getrennte Gewichts- und Volumenangaben, Herkunftskennzeichnung, gezielte Übernahme oder Abwahl und die Nährwertberechnung im Tagebuch funktionierten wie vorgesehen. Bei der Massenerfassung bestätigte er zudem Erstellung, Validierung und Wiederherstellung eines vollständigen erweiterten TEST-Backups sowie den Erhalt bestehender Daten.
+
+### TEST-Bereitstellung b005
+
+S-B005-01 bis S-B005-05 bestanden. Quellcommit `872c2c5763472e225402af0d47321f62a226913c` und TEST-Snapshot `d555ed5912e36f63c22665347bb37407aaedce54` hatten denselben Git-Tree `831cfbccd5c5732b643e07da2bd8b04da50ab3f5` mit 38 Dateien. Die Datenschutzprüfung blieb ohne Befund. PROD blieb unverändert.
+
+- Pages-Workflow `49586056240`, Deployment-ID `8573298971`. Die bekannte Node.js-20-Warnung zu `actions/upload-artifact@v4` war nicht blockierend und bleibt unbearbeitet.
+- Wegen HTTP 403 am Netzwerkproxy liefen S-B005-03 und S-B005-04 mit dem exakten Snapshot unter simulierter TEST-Origin. Die Erfolgsmeldung der Aktualisierungsprüfung verschwand nach 5.001 ms ohne Neuladen.
+
+### Bilanz der Entwicklungsphase
+
+| Build | Technische Prüfbereiche | TEST-Bereitstellung | Anwenderprüfpunkte |
+|---|---:|---:|---:|
+| b001 | 16/16 | 5/5 | 95/95 |
+| b002 | 9/9 | 5/5 | 32/32 |
+| b003 | 5/5 | 5/5 | 3/8 |
+| b004 | 3/3 | 5/5 | Überführt |
+| b005 | 2/2 | 5/5 | 49/49 |
+| **Gesamt** | **35/35** | **25/25** | **179 bestätigt** |
+
+Die Prüfungen überlappen sich teilweise. Die Zahlen geben keine Anzahl unabhängiger Funktionen an. Die bei b001 gemeldeten Fehler und Verbesserungswünsche wurden im weiteren Verlauf bearbeitet.
+
+E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
+
+### Grenzen und Freigabe
+
+F-005 bis F-008 bleiben zurückgestellt. Es gab keine erneute Android-Anwenderabnahme, keine Extrembelastungsprüfungen und keinen erneuten Vergleich von KI-Anbietern. Codex führte wegen der Proxy-Sperre einen Teil der Browserprüfungen unter simulierter TEST-Origin durch.
+
+### Releaseabschluss 0.4.1
+
+Nach Empfehlung der Projektleitung, bestätigter externer PROD-Datensicherung und ausdrücklicher Anwenderfreigabe wurde [PR #11](https://github.com/mabsam51/nutritrack/pull/11) gemergt. Der genehmigte Head `b35afefa6f1b8a749b362ea840ee3ebcbe2da510` und PROD-main `75d4112939699670420a4aed8d469b894d2b916b` sind dateigleich. TEST-main blieb auf dem oben genannten b005-Snapshot.
+
+Die damalige Workflow-Abfrage der Projektleitung ergab keinen Eintrag. Bei der Abschlusskontrolle meldete GitHub für den Merge-Commit den [Pages-Workflow 49741079558](https://github.com/mabsam51/nutritrack/actions/runs/49741079558) als abgeschlossen und erfolgreich. Auch das GitHub-Pages-Deployment `8592395563` für die [öffentliche PROD-Anwendung](https://mabsam51.github.io/nutritrack/) hatte den Status `success`.
+
+#### P-01 auf dem iPhone
+
+0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). Die praktische Prüfung bestätigte die öffentliche Bereitstellung. Der Anwender meldete keine neuen Programmfehler.
+
+| Nr. | Bestätigtes Ergebnis | Status |
+|---|---|---|
+| 1 | Die Versionsanzeige lautet `0.4.1-b005`. | Bestanden |
+| 2 | Die Anwendung startet fehlerfrei ohne TEST-Kennzeichnung. | Bestanden |
+| 3 | Die Startseite „Heute“ enthält das Ernährungstagebuch. | Bestanden |
+| 4 | Bestehende Lebensmittel und Nährwerte sind erhalten. | Bestanden |
+| 5 | Bestehende Produkt- und Nährwertbilder sind vorhanden. | Bestanden |
+| 6 | Lebensmittel lassen sich ins Tagebuch eintragen. Die Nährwertberechnung funktioniert. | Bestanden |
+| 7 | Aktualisierungsbutton und Datenbankstatus funktionieren wie vorgesehen. | Bestanden |
+
+#### Abschließende Prüfbilanz
+
+| Prüfgruppe | Bestätigt |
+|---|---:|
+| Technische Prüfbereiche b001–b005 | 35/35 |
+| TEST-Bereitstellungsprüfungen | 25/25 |
+| Abschließende Anwenderabnahme b005 | 49/49 |
+| PROD-Funktionskontrolle P-01 | 7/7 |
+| **Gesamt** | **116/116** |
+
+Die vier Gruppen umfassen teilweise überlappende Prüfpunkte und Prüfbereiche. Sie zählen keine unabhängigen Funktionen. Die historische Anwenderbilanz von 179 bestätigten Prüfpunkten enthält bereits die 49 aus b005. Hinzu kommen ausschließlich die sieben PROD-Prüfpunkte, insgesamt also **186 bestätigte Anwenderprüfpunkte**.
+
+#### Einmalige externe Datenzusammenführung
+
+Bei P-01 stellte der Anwender fest, dass eine vollständige Wiederherstellung den vorhandenen Datenbestand wie vorgesehen ersetzt. Dies ist kein Programmfehler. Der Anwender lehnte eine integrierte selektive Zusammenführung ausdrücklich ab. Für den einmaligen Vorgang erhielt er einen externen KI-Prompt.
+
+Genehmigt war die Übernahme ausschließlich produktbezogener TEST-Daten in eine Kopie des PROD-Backups unter Erhalt der bestehenden PROD-Produkte. Dazu gehörten Nährwerte, Bilder, Historien und Maßeinheiten. Das Ernährungstagebuch sollte im Ergebnis leer bleiben. Sonstige TEST-Daten waren ausgeschlossen.
+
+Der Anwender bestätigte die erfolgreiche Durchführung. Die Projektleitung untersuchte die ZIP-Dateien und deren Inhalte nicht unabhängig. Die Zusammenführung zählt nicht als zusätzlicher Prüfpunkt von P-01.
+
+#### Folgephase
+
+Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen.
+
+**Historische Prüfprotokolle b001 bis b005.** Angaben zu ausstehenden Prüfungen gelten jeweils zum damaligen Prüfzeitpunkt.
+
 ## Technische Prüfungen 0.4.1-b001
 
 Chromium 156.0.8078.79 mit isolierten Browserprofilen, synthetischen Testdaten und lokalem Server auf Port 3000. Verwandte Sicherungs- und Bestandsschutzprüfungen teilen sich Testläufe.
@@ -636,4 +725,29 @@ b004 wurde erfolgreich in TEST bereitgestellt. S-B004-01 bis S-B004-05 bestanden
 | T-B005-01 | Bestanden. Isoliertes Chromium bei 375 px im Light- und Dark-Modus. Laufende Prüfung, erfolgreiche echte Service-Worker-Prüfung ohne Update, HTTP-503-Fehler, Offline-Zustand und wartenden lokalen Test-Nachfolger geprüft. Die im Browser gemessenen Ausblendezeiten betrugen 5.000 ms für Erfolg und jeweils 10.000 ms für Fehler und Offline. Wiederholtes Antippen während einer laufenden Prüfung löste nur einen Aufruf von `registration.update()` aus. Alte Timer blendeten neue Meldungen nicht aus. Der Datenbankstatus blieb erhalten. |
 | T-B005-02 | Bestanden. Regulärer Service-Worker-Wechsel b004 → b005 auf derselben lokal nachgebildeten TEST-Origin, Wartezustand und anschließende Aktivierung nach Schließen der alten App-Seiten. Cache und Offline-Neustart mit b005 bestätigt. Synthetische Lebensmittel, Bilddatensätze und -Hashes, Maßeinheiten samt Herkunft sowie Tagebuchdaten blieben erhalten. Ein geschützter Entwurf sperrte den Updatebutton und blieb nach abgelehnter Navigation erhalten. JavaScript-Syntaxprüfung und vollständige Diff-Prüfung einschließlich `git diff --check` ohne Befund. |
 
-Native iPhone-Anwenderabnahme und praktische externe Erprobung beider KI-Prompts stehen aus.
+## Technische Prüfungen 0.4.2-b001
+
+Lokale Entwicklung auf Basis von `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Alle acht Bereiche wurden in einem isolierten Chromium 156 mit synthetischen Daten unter einer lokalen Loopback-Adresse geprüft. Browseraktionen und direkte Aufrufe der Anwendungsfunktionen sind nachfolgend unterschieden. Keine Anwenderabnahme oder Veröffentlichung.
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| NZ-T01 | Bestanden. Im Editor Profile angelegt, bearbeitet, dupliziert und archiviert. Standard gesetzt, aufgehoben und gewechselt. Leerer Name, fehlende Ziele, negative, ungültige und nicht endliche Eingaben abgewiesen. Null, Komma und Punkt gespeichert. |
+| NZ-T02 | Bestanden. Vorschau ohne Zieldatensatz, erster Eintrag über die Oberfläche mit Standardkopie, explizite Tagesauswahl sowie „Ohne Zielprofil“ mit anschließendem Eintrag über die Tagebuchfunktion. Veraltete Ziel-, Profil- und Tagebuchrevisionen abgewiesen. Ein absichtlich nicht speicherbarer Eintrag hinterließ kein Tagesziel. |
+| NZ-T03 | Bestanden. Direkte Berechnungsprüfungen für alle drei Arten unter, auf und über dem Ziel, Nullziele und fehlende Makroangabe. Im Editor 122,4 kcal aus Makros bei 100 kcal Ziel, Speichern trotz Abweichung. Anzeige 120 % bei 120 von 100 kcal. |
+| NZ-T04 | Bestanden. Alter Tag ohne automatische Ziele trotz Standard. Umbenennung und Wertänderung ließen gespeicherte Kopien unverändert. Aktualisierte Fassung bewusst nur dem vergangenen Tag zugeordnet. Archivierung und Entfernen des letzten Eintrags über die Tagebuchfunktion ließen die heutige Kopie bestehen. |
+| NZ-T05 | Bestanden. Zink in mg im Editor und in der Bilanz. Direkte Summen- und Statusprüfungen zu Null, fehlenden Werten, Teilangaben, getrennter Behandlung von g und mg, sicher erreichtem Minimum, überschrittenem Maximum und ungewisser Einhaltung. |
+| NZ-T06 | Bestanden. Simuliertes mobiles Browserfenster mit 375 × 812 CSS-Pixeln, Hell- und Dunkeldarstellung, vier Hauptwerte, Energiekreis, drei Balken und ausgeklappte Zusatzwerte. Ersetzungsbestätigung, abgebrochene und bestätigte Navigation bei Änderungen sowie gesperrte Aktualisierungsaktion geprüft. |
+| NZ-T07 | Bestanden. Lokal echte ZIPs mit der jeweiligen Backupfunktion erstellt. Im Offline-Browser nach Löschen der Zieldaten über die Restore-Oberfläche mit Sicherheitsbackup wiederhergestellt. Anschließend unter 0.4.1-b005 erstellte ZIP ohne Ziele wiederhergestellt. Nach jedem Durchlauf alle zwölf exportierten Stores einschließlich Bildbytes mit dem jeweiligen Ausgangsbestand verglichen. |
+| NZ-T08 | Bestanden. Unter derselben lokalen Origin zuerst 0.4.1-b005 mit synthetischen Bestandsdaten, dann Update über die Anwendung. Auf wartenden Worker gewartet, Fenster geschlossen und neu geöffnet. Aktiver Worker, neuer Cache, Buildanzeige und weiterer Neustart mit simulierter Netztrennung bestätigt. Alle zwölf Stores einschließlich Produkt, Nährwertversionen, Produkt- und Nährwertbildern, Bildhistorie, Tagebuch und sonstigen Testdaten unverändert. Keine rückwirkenden Ziele. |
+
+Im ersten Versuchsaufbau wurde das Fenster vor dem wartenden Worker geschlossen. Ein synthetischer Tagebucheintrag ohne Zeitstempel wurde als ungültig erkannt. Der abschließende Lauf wartete auf den Worker und verwendete bereits unter b005 validierte Einträge.
+
+Quellcodeprüfung ergänzend zu den Läufen: unveränderte Datenbank- und Backupversion, Ausschluss von `backups`, beide 512-MiB-Grenzen, unveränderte Umgebungserkennung und Begrenzung der grafischen Füllung. Keine Lastprüfung, keine native iPhone- oder Android-Abnahme, kein öffentlicher Versionswechsel. Die lokale Browserprüfung ersetzt keine Geräteabnahme.
+
+### Reproduzierbarer SHA-256-Fingerprint
+
+Im Repository-Stamm mit GNU-Werkzeugen ausführen. Die Liste enthält versionierte und neue, nicht ignorierte Dateien. Die Pfade werden byteweise sortiert und mit Nullbytes getrennt verarbeitet. Der äußere Hash umfasst die nullterminierten SHA-256-Prüfsummen samt relativen Pfaden. Git-Metadaten, Zeitstempel, Berechtigungen und externe Testdateien gehen nicht ein. Der Ergebniswert steht zur Vermeidung eines Selbstbezugs im Entwicklungsbericht.
+
+```sh
+git ls-files -z --cached --others --exclude-standard | LC_ALL=C sort -zu | xargs -0 sha256sum --zero | sha256sum
+```

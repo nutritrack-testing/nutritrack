@@ -260,7 +260,7 @@ Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 P
 
 [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
 
-0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
+0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
 
 Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen. NZ-001 bis NZ-016 sind nachfolgend dokumentiert.
 
@@ -270,7 +270,7 @@ Eine vollständige Backup-Wiederherstellung ersetzt den vorhandenen Bestand. Der
 
 ## Individuelle Nährwertziele 0.4.2-b001
 
-Lokal umgesetzt, noch nicht abgenommen oder veröffentlicht.
+Alle Anforderungen NZ-001 bis NZ-016 sind in b001 umgesetzt und abgenommen (16/16). Der Anwender bestätigte am 16.12.2026 in der installierten TEST-PWA auf dem iPhone 58/58 Prüfpunkte. Die Abnahme gilt für den in TEST veröffentlichten Build. Die PROD-Freigabe für 0.4.2 steht aus. [Prüfnachweise](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001)
 
 ### Zwölf genehmigte Entscheidungen
 
@@ -324,3 +324,102 @@ Der vorhandene Store `targets` verwendet weiterhin `id` als Schlüssel. IndexedD
 Bei vollständigen Angaben zeigt der Zielwert unterhalb die Restmenge, bei Gleichheit „Ziel erreicht“ und darüber die Überschreitung. Beim Minimum zählt die noch erforderliche Menge, ab Erreichen gilt „Mindestziel erreicht“. Beim Maximum wird die verfügbare Menge angezeigt, bei Gleichheit „Grenze erreicht“ und darüber eine Warnung mit der Überschreitung.
 
 Ohne Einträge beträgt die Aufnahme null. Fehlen alle passenden Werte, ist die Aufnahme unbekannt. Bei Teilsummen kann die tatsächliche Aufnahme höher sein. Eine bereits erreichte Mindestmenge und eine bereits überschrittene Höchstmenge sind sicher. Unterhalb oder genau an der Höchstmenge bleibt die Einhaltung ungewiss. Ein fester Zielwert gilt bei lückenhaften Angaben niemals als exakt erreicht. Überschreitungen auf Basis von Teilsummen sind Untergrenzen.
+
+## Geplante Erweiterungen nach 0.4.2-b001
+
+Die Verbesserungsvorschläge sind eigenständige Erweiterungen. Sie ändern weder die Abnahmekriterien noch das Ergebnis von b001.
+
+### 0.4.2-b002
+
+Auf die grundsätzliche Genehmigung folgte die ausdrückliche Freigabe der abschließenden Fachkonzeption und lokalen Umsetzung durch Projektleitung und Anwender. Die 34 Anforderungen sind lokal umgesetzt. TEST-Bereitstellung und Anwenderabnahme für b002 stehen aus. [Prüfzuordnung](TESTPLAN.md#lokale-prüfungen-042-b002)
+
+| ID | Umfang |
+|---|---|
+| E-022 | Die Menüseite mit Untermenüs neu strukturieren. |
+| E-023 | Appweit vorwärts und zurück navigieren und dabei den Navigationsschutz beibehalten. |
+| E-024 | Den Abschluss und die Ergebnisse der Bildoptimierung in einer eindeutigen Übersicht darstellen. |
+| E-025 | Archivierte Datensätze zentral anzeigen und verwalten. |
+
+#### E-022 – Menüstruktur
+
+| ID | Verbindliche Anforderung |
+|---|---|
+| E022-01 | Die Menü-Hauptseite dient ausschließlich der Übersicht über fünf Verwaltungsbereiche. |
+| E022-02 | Jeder Bereich öffnet eine eigene Unterseite. |
+| E022-03 | Alle bisherigen Verwaltungsfunktionen bleiben erreichbar und behalten ihre fachliche Funktionsweise. |
+| E022-04 | Bereiche und Unterseiten folgen einer einheitlichen Gestaltung in beiden Designs. |
+| E022-05 | Die Hauptnavigation behält Heute, Produkte, Rezepte, Statistik und Menü. |
+| E022-06 | Versionsanzeige, Aktualisierungsbutton und Umgebungskennzeichnung bleiben erhalten. |
+
+| Bereich | Untermenü |
+|---|---|
+| Nährwertziele | Zielprofile verwalten · Neues Zielprofil |
+| Datensicherung | Datensicherung erstellen · Datensicherung wiederherstellen · Sicherungsstatus |
+| Speicherverwaltung | Speicherübersicht · Bildoptimierung |
+| Archiv | Archivierte Lebensmittel · Archivierte Zielprofile |
+| Einstellungen | Erscheinungsbild · App-Informationen |
+
+Der Sicherungsstatus zeigt den letzten vermerkten Export und die geschätzte Auslastung. Ob die ZIP-Datei extern gespeichert wurde, prüft der Anwender.
+
+#### E-023 – Appweite Navigation
+
+| ID | Verbindliche Anforderung |
+|---|---|
+| E023-01 | Ein interner Verlauf führt zur zuvor oder danach besuchten Ansicht. Neue Navigation nach „Zurück“ entfernt den Vorwärtszweig. Unmittelbare Wiederholungen derselben Ansicht entfallen. |
+| E023-02 | „Zurück“ und „Vor“ bleiben unter dem Kopfbereich sichtbar und beim Scrollen am Bildschirm fixiert. |
+| E023-03 | Richtungen ohne erreichbaren Eintrag sind deaktiviert. |
+| E023-04 | Haupt- und Verlaufsnavigation schützen ungespeicherte Produktdaten, offene KI-Arbeiten, Zielprofile, Tagebucheinträge und weitere geschützte Eingaben. Abbruch erhält Ansicht, Eingaben und Verlaufsposition. Alternative Wege und Browserereignisse dürfen den Schutz nicht umgehen. |
+| E023-05 | Produktliste mit Suchbegriff, Filter, Sortierung und Scrollposition wiederherstellen. Gewähltes Tagesdatum und relevante Unterseitenparameter erhalten. |
+| E023-06 | Fehlt der Datensatz beim Wiederöffnen, führt die Navigation zur zugehörigen Übersicht. |
+| E023-07 | Nur flüchtige Ansichtshistorie. Kein Eintrag in IndexedDB oder Local Storage. Ein vollständiger Neustart beginnt einen neuen Verlauf. |
+| E023-08 | Der Inhalt bleibt scrollbar. Leiste, Hauptnavigation, Eingabefelder und Bedienflächen müssen auch in Hoch- und Querformat mit Safe Areas und Bildschirmtastatur erreichbar bleiben. |
+
+Der Verlauf enthält Ansichtsparameter und IDs. Beim Öffnen liest die App die aktuellen Datensätze neu. Navigation macht gespeicherte Änderungen niemals rückgängig. Der Verlauf wechselt erst nach Zustimmung des jeweiligen Editors. Es gibt keine Kopplung der App-Ansichten an Browser-History-Einträge. Für das Verlassen des Dokuments wird bei geschützten Änderungen der browserseitige Schutz angefordert.
+
+#### E-024 – Abschluss der Bildoptimierung
+
+| ID | Verbindliche Anforderung |
+|---|---|
+| E024-01 | Analyse, Optimierung, Übernahme, Abschluss, Abbruch und Fehler unterscheiden. Eine eindeutige Abschlussmeldung zeigt den Speicherstatus. |
+| E024-02 | Tatsächlichen Speicherbedarf der Bilddaten vor und nach dem Lauf anzeigen. |
+| E024-03 | Absolute und prozentuale Ersparnis ausweisen. Bei null Ausgangsbytes entfällt die Prozentangabe. |
+| E024-04 | Geprüfte, erfolgreich optimierte und unveränderte bzw. übersprungene Bilder zählen. |
+| E024-05 | Anzahl und Hinweis zu aufgetretenen Fehlern anzeigen. |
+| E024-06 | Ersparnis in der Vorschau nur als Möglichkeit ausweisen. Nur tatsächlich übernommene Änderungen als Erfolg zählen. |
+| E024-07 | Abschlussübersicht bis zur manuellen Bestätigung sichtbar halten. Keine automatische Ausblendung, keine dauerhafte Berichtshistorie. |
+| E024-08 | Keine Erfolgsmeldung bei ausstehender oder fehlgeschlagener Speicherung. |
+
+Die Prüfung der Sicherung, die Qualitätsparameter, die Optimierung und der atomare Worker-Abgleich bleiben erhalten. Der Abschluss meldet „Bildoptimierung abgeschlossen“, „Keine Optimierung erforderlich“, „Ergebnis mit Fehlerhinweisen“ oder „Bildoptimierung abgebrochen“. Der Speicherstatus unterscheidet „Änderungen gespeichert“, „Änderungen nicht gespeichert“ und „Änderungen konnten nicht gespeichert werden“.
+
+Erst nach erfolgreichem Transaktionsabschluss ergibt sich der Nachher-Wert aus den unter Sperre abgeglichenen Originalen und den tatsächlich übernommenen Blobs. Ohne Übernahme liest die Anzeige den Bildbestand erneut aus. Änderungen anderer Fenster zählen nicht zur Ersparnis. Fehlerhafte Bilddaten und ausgeschlossene Bilder bleiben unverändert.
+
+#### E-025 – Archivverwaltung
+
+| ID | Verbindliche Anforderung |
+|---|---|
+| E025-01 | Zentraler Archivbereich mit Wechsel zwischen den unterstützten Datensatzarten. |
+| E025-02 | Archivierte Lebensmittel auflisten. |
+| E025-03 | Archivierte Zielprofile auflisten. |
+| E025-04 | Anzahl je Datensatzart anzeigen. |
+| E025-05 | Im gewählten Archiv suchen. Leeres Archiv und ergebnislose Suche unterscheiden. |
+| E025-06 | Datensatzdetails vor der Aktion einsehen. |
+| E025-07 | Einzelne Datensätze mit vorhandener ID und zugehörigen Daten reaktivieren. Sie sind anschließend wieder aktiv und verschwinden aus dem Archiv. |
+| E025-08 | Aktive und archivierte Lebensmittel einzeln endgültig löschen (E-025-A01). Bei Zielprofilen ist die Löschung weiterhin nur für einzelne archivierte Profile zulässig. Keine Sammellöschung. |
+| E025-09 | Vor dem Löschen den Datensatz eindeutig benennen, auf die Unwiderruflichkeit hinweisen und Abbruch ermöglichen. Sperrgründe verständlich anzeigen. |
+| E025-10 | Historische Ernährungstagebucheinträge und Tageszielkopien bleiben bei beiden Aktionen unverändert. |
+| E025-11 | Ein reaktiviertes Zielprofil wird nicht automatisch Standard. |
+| E025-12 | Erst nach erfolgreichem Datenbankabschluss Erfolg anzeigen und die Übersicht mit den Anzahlen aktualisieren. Bei Fehlern den Datensatz sichtbar lassen. |
+
+Die gemeinsame Oberfläche verwendet je Datensatzart eigene Lese- und Aktionsfunktionen auf den vorhandenen Archivierungszuständen. Es gibt keinen zusätzlichen Archiv-Store und keine Rezeptverwaltung.
+
+**E-025-A01 – Beide Löschwege für Lebensmittel.** Die Anwenderentscheidung hebt die im ersten lokalen b002-Stand eingeführte Archivpflicht für Lebensmittel auf. Aktive Lebensmittel lassen sich wie in b001 direkt in der Produktliste löschen. Archivierte Lebensmittel können weiterhin über die zentrale Archivverwaltung gelöscht werden.
+
+Beide Wege verwenden dieselbe Vorschau mit Name, LM-Code und Umfang der Löschung. Abbrechen lässt die Daten unverändert. Nach ausdrücklicher Bestätigung prüft die Schreibtransaktion den Produktstand einschließlich Archivstatus, die Abhängigkeiten und den Umfang erneut. Alle bisherigen Sperren bleiben wirksam. Die atomare Löschung umfasst nur das gewählte Lebensmittel mit seinen eigenen Nährwertversionen, Bildern einschließlich Bildhistorie und Bildzählern. Der globale Produktzähler und historische Tagebucheinträge bleiben erhalten. Erst nach erfolgreichem Transaktionsabschluss erscheinen die Erfolgsmeldung und die aktualisierte Übersicht.
+
+Für Zielprofile prüft die Schreibtransaktion ID, Datensatzart, Archivstatus, Standardkennzeichen und Revision. Sie löscht nur das gewählte archivierte Profil oder reaktiviert es mit neuer Revision und zurückgesetztem Standardkennzeichen. Die ursprüngliche Profil-ID in einer unabhängigen Tageskopie bleibt eine historische Angabe. Weder Tageskopien noch andere Profile werden neu zugeordnet oder umgeschrieben.
+
+### 0.4.2-b003
+
+**E-026** sieht eine vom Ernährungsziel abhängige Nährstoffbewertung vor. Geplant sind vordefinierte und individuelle Toleranzmatrizen, asymmetrische Toleranzgrenzen und ein dreistufiges Bewertungssystem. Die fachliche und die ernährungswissenschaftliche Prüfung stehen aus. Es liegt weder eine fachliche Freigabe noch eine Implementierungsfreigabe vor.
+
+Die persönlichen Nährstoffziele werden weiterhin manuell festgelegt. Eine automatische Zielberechnung und die zusätzliche Erfassung von Körper- oder Aktivitätsdaten sind ausgeschlossen. Wochenbewertung und zusätzliche nährstoffspezifische Bewertungslogik sind gesondert zu spezifizieren.

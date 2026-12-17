@@ -3,9 +3,11 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokaler Entwicklungsstand · 0.4.2-b004
+## In TEST abgenommen · 0.4.2-b004
 
-Die vier [gezielten technischen Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) für b004 sind abgeschlossen. Die TEST-Bereitstellung steht aus. In TEST läuft weiterhin `0.4.2-b003`, in PROD `0.4.1-b005`. Für b004 liegt keine Anwenderabnahme vor.
+Am 17.12.2026 hat der Auftraggeber die Tageszuordnung des Ernährungs- und Trainingsziels (E-026-A02) und die Versionshistorie (E-028) nach praktischer Sichtung in der [öffentlichen TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) abgenommen. Er meldete keine weiteren Fehler oder Änderungswünsche. **PROD bleibt auf `0.4.1-b005`.**
+
+[Technische Prüfung (4/4)](TESTPLAN.md#lokale-prüfungen-042-b004) · [Bereitstellung (3/3) und Anwenderabnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) · [Planung für b005](ROADMAP.md#planung-für-042-b005)
 
 - **Ernährungsziel für einen Tag ändern.** Wähle unter **Heute** das Datum und öffne in der Tagesbilanz **Ernährungsziel zuordnen**. Wähle das gewünschte Ziel, tippe auf **Für diesen Tag übernehmen**, prüfe Datum und Auswahl und bestätige mit **Übernehmen**. Das funktioniert auch für frühere und künftige Tage. Standardziel, Nährwertzielprofil und Lebensmittel bleiben unverändert.
 - **Eigene Grenzen übernehmen.** Bei „Individuell“ kopiert die App die unter **Menü → Einstellungen → Ernährungs- und Trainingsziel** gespeicherten Grenzen. Du kannst dieselbe Auswahl erneut bestätigen, um zwischenzeitlich geänderte Grenzen für diesen Tag zu übernehmen. „Ohne Toleranzbewertung“ schaltet die Bewertung nur für das gewählte Datum aus.
@@ -80,7 +82,7 @@ node scripts/generate-history.mjs --check
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b003`, Snapshot `749cf1cd80b93c274ccb8f879ece4eccc216e3b6`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b004`, Snapshot `2b73dfd652c9b5c23b524b836a3ad1fbd9951c67`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 
@@ -133,3 +135,15 @@ Die iPhone-Anwenderabnahme von b002 am 15.12.2026 bestätigte laut Auftraggeber 
 0.4.1-b003 wurde erfolgreich in TEST bereitgestellt. Die Anwenderabnahme U-B003-01 wurde nach 3/8 bestätigten Prüfpunkten unterbrochen. Die fünf übrigen Prüfpunkte wurden noch nicht geprüft. Auf Wunsch des Anwenders und mit seiner Freigabe verlagert b004 den Aktualisierungsbutton und seine Statusmeldungen in den gemeinsamen Kopfbereich (E-021). Die Anwenderabnahme und die praktische externe Erprobung beider KI-Prompts stehen aus. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b004)
 
 0.4.1-b004 wurde mit 5/5 Bereitstellungsprüfungen erfolgreich in TEST bereitgestellt. Zwei Browserprüfungen liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin. Die genehmigte Ergänzung E-021-A01 zeigt in b005 das Ergebnis der Aktualisierungsprüfung im Kopfbereich. U-B005-01 deckte die unterbrochene U-B003-01 vollständig ab. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b005)
+
+## Dokumentation für 0.4.2-b005
+
+[Quellen und Genehmigungen](docs/0.4.2-b005/QUELLENREGISTER.md) · [Anforderungs- und Testmatrix](docs/0.4.2-b005/ANFORDERUNGS_TESTMATRIX.md) · [Offene Nachweise](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md)
+
+
+### Lokaler Teilstand zur Entwicklung von 0.4.2-b005
+
+Im lokalen Entwicklungsstand können Anwendungsfunktionen im Menü gesucht werden. Der Menüpfad zeigt die aktuelle Position. Unter **Menü → Datensicherung → Bilder exportieren** lassen sich gespeicherte Bilder als separate, validierte ZIP-Datei auswählen und ausgeben. Diese ZIP ersetzt keine vollständige Datensicherung. E-031 verwendet die genehmigte IndexedDB-Version 2 mit derselben Datenbank und 13 Stores. Bei einem blockierten Upgrade müssen die anderen App-Fenster geschlossen und die App neu geladen werden. b004 kann eine auf Version 2 aktualisierte Datenbank nicht öffnen. Datenbankversion 1 und 2 sind als Quelle für kompatible Vollbackups der Formatversion 1 zulässig. Ein automatisches Downgrade ist nicht vorgesehen. [Projektstatus](PROJEKTSTATUS.md) · [Technische Ergebnisse](TESTPLAN.md#lokaler-teilstand-zur-implementierung-von-042-b005)
+
+
+Die zusätzliche Sicherung des internen Stores hat die Kennung `NutriTrackInterneSicherungen`, Version 1. Zur kontrollierten technischen Rückgewinnung liest `inspectInternalBackup` das separate ZIP, prüft Manifest und CRC und rekonstruiert Datensätze, Metadaten, Blob- und File-Inhalte. Der Gleichheitsvergleich prüft die rekonstruierten Werte einschließlich der Binärbytes gegen den Snapshot. Die Rückgewinnung ist ein technischer Weg für isolierte Datenbestände. Die App importiert dieses separate Archiv nicht als Vollbackup. Ein nicht vollständig und verlustfrei prüfbarer interner Datensatz sperrt den Werksreset.

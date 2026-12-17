@@ -84,6 +84,10 @@ Historisches Meilensteinraster der ursprünglichen Planung. Die aktuelle Entwick
 
 Die verbindliche Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md). Das Ernährungstagebuch mit individuellen Nährwertzielen hat Vorrang vor dem Rezeptmanager.
 
+### Dauerhafte Navigationsgrundsätze
+
+Orientierung hat Vorrang vor Funktionsvielfalt. Möglichst flache Menüstrukturen und eine einheitliche Navigation sollen Funktionen direkt erreichbar machen. Die Darstellung muss die Bildschirmfläche von Smartphones sinnvoll nutzen. Kein Navigationsweg darf bestehende Schutzmechanismen umgehen. Diese [Projektregeln](AGENTS.md#dauerhafte-navigationsgrundsätze) gelten auch für neue Zugänge zu bestehenden Funktionen.
+
 ## 11. Abnahmekriterien
 
 Die Kriterien beschreiben das fachliche Soll der jeweiligen Funktionen. Welche Nachweise für eine Änderung erforderlich sind, regelt die [änderungsbezogene Prüfstrategie](TESTPLAN.md#änderungsbezogene-prüf--und-teststrategie). Der Katalog begründet keine pauschale manuelle Wiederholungsprüfung.
@@ -509,7 +513,7 @@ Jede Zelle nennt zuerst die optimale Abweichung und danach die äußeren Grenzen
 
 ## Erweiterungen nach der Abnahme von 0.4.2-b003
 
-Die ursprünglichen Wünsche und die Abnahme von b003 bleiben dem damaligen Stand zugeordnet. Der Auftrag 1.0 vom 17.12.2026 gibt E-026-A02 und E-028 für **0.4.2-b004** frei. Beide sind lokal umgesetzt und [technisch geprüft](TESTPLAN.md#lokale-prüfungen-042-b004). TEST-Bereitstellung und praktische Nutzung von b004 stehen aus.
+Die ursprünglichen Wünsche und die Abnahme von b003 bleiben dem damaligen Stand zugeordnet. Der Auftrag 1.0 vom 17.12.2026 gab E-026-A02 und E-028 für **0.4.2-b004** frei. Alle 30 Anforderungen sind erfüllt und [technisch geprüft](TESTPLAN.md#lokale-prüfungen-042-b004). Der Auftraggeber hat beide Erweiterungen am 17.12.2026 nach [praktischer Sichtung in TEST](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) abgenommen.
 
 ### E-026-A02 Individuelle Tageszuordnung des Ernährungs- und Trainingsziels
 
@@ -563,7 +567,7 @@ Das mit b003 genehmigte Konzept ist in b004 als eigene Einstellungsseite umgeset
 
 ## Weitere Planung nach 0.4.2-b004
 
-Für 0.4.2-b005 sind E-030 und E-031 vorgesehen. E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung. Die folgenden Einzelkonzepte erteilen keine technische Freigabe im Rahmen von b004.
+Für **0.4.2-b005** hat der Auftraggeber den Umfang mit E-030, E-031 und E-032 genehmigt. Die Reihenfolge E-032 → E-030 → E-031 und die Detailkonzepte wurden genehmigt. Der aktuelle lokale Umsetzungs- und Prüfstand steht in [PROJEKTSTATUS.md](PROJEKTSTATUS.md). E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung.
 
 ### E-029 Benutzerhandbuch als PDF
 
@@ -609,3 +613,36 @@ Das Handbuch nennt seine eigene Version und die zugehörige App-Version. Ein nav
 6. Bei vollständiger Rücksetzung bleiben Anwendungsdateien, installierte Buildinformationen, Umgebungskennzeichnung, integrierte Versionshistorie und Handbuch verfügbar. Externe Sicherungen und exportierte Dateien bleiben unangetastet.
 
 Vor der Umsetzung müssen der genaue Löschumfang, die Abhängigkeitsregeln, die Sicherungspflichten und die Bestätigungsschritte im Detail gesondert genehmigt werden.
+
+### E-032 Menüorientierung und Navigationskomfort
+
+**Für 0.4.2-b005 genehmigter Funktionsumfang vom 17.12.2026.** Die Detailkonzeption wurde genehmigt. Die Erweiterung ist im lokalen Teilstand implementiert. Die Freigabe zur Veröffentlichung steht aus. Es gelten die [dauerhaften Navigationsgrundsätze](#dauerhafte-navigationsgrundsätze).
+
+| ID | Anforderung |
+|---|---|
+| E-032-01 | Den Navigationspfad unterhalb der vorhandenen Navigationspfeile anzeigen. |
+| E-032-02 | Übergeordnete Menüebenen im Pfad anklickbar machen. |
+| E-032-03 | Die aktuelle Menüposition eindeutig kennzeichnen. |
+| E-032-04 | Die Menütiefe unterhalb des Hauptmenüs nach Möglichkeit auf drei Unterebenen begrenzen. |
+| E-032-05 | Details aufklappbar anbieten, um unnötige Unterseiten zu vermeiden. |
+| E-032-06 | Im Hauptmenü eine zentrale Suche nach Funktionen anbieten. |
+| E-032-07 | Bei der Suche Synonyme berücksichtigen. |
+| E-032-08 | Für jeden Suchtreffer den vollständigen Menüpfad anzeigen. |
+| E-032-09 | Ein Treffer darf ausschließlich die gefundene Funktion direkt öffnen. Er darf niemals selbst eine destruktive Aktion wie Löschen oder Zurücksetzen auslösen. |
+| E-032-10 | Die bestehende Vor- und Zurücknavigation erhalten. |
+| E-032-11 | Die untere Hauptnavigation dauerhaft fixiert lassen. |
+| E-032-12 | Den bestehenden Navigationsschutz auf allen neuen Wegen anwenden, auch beim Wechsel über Pfad oder Suchtreffer. |
+| E-032-13 | Die Bedienelemente platzsparend und smartphonegerecht darstellen. |
+| E-032-14 | Hell- und Dunkelmodus unterstützen. |
+| E-032-15 | Alle Funktionen dieser Erweiterung vollständig offline bereitstellen. |
+
+## Vollständige Originalkataloge für 0.4.2-b005
+
+Die [Originalkataloge und Genehmigungen](docs/0.4.2-b005/QUELLENREGISTER.md) führen E-032, E-030 und E-031 mit K-01 bis K-12. Registrierung und Fachkonzeption von E-032 gelten in ihrem jeweiligen Quellenkontext. Die [Matrix](docs/0.4.2-b005/ANFORDERUNGS_TESTMATRIX.md) und die [technischen Schutzanforderungen](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md) dokumentieren den Vorbereitungsstand.
+
+Die [genehmigten Präzisierungen P01–P06](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md) gelten im jeweils beschriebenen Umfang vor früheren Aussagen zum gleichen Sachverhalt.
+
+
+### Genehmigte Änderung M01–M12 zur physischen Datenbankversion
+
+Die Datenbank öffnet `NutriTrackDB` mit Version 2. Die 13 Stores und der Inline-Schlüsselpfad bleiben erhalten. Die lokale Generationskennung wird separat innerhalb von `settings` geführt und beim Vollbackup nicht als Nutzdatensatz exportiert. Bei Restore bleibt die aktuelle Generation bestehen, beim Werksreset wird sie atomar ersetzt. Alte v1-Clients können die aktualisierte Datenbank nicht öffnen. Format 1 akzeptiert weiterhin kompatible Datenbankversionen 1 und 2 als Quelle sowie je 512 MiB für die komprimierte und entpackte Gesamtgröße. Ein vollständiger Restore rekonstruiert die im Backup bekannten fachlichen Zählerstände. Für fehlende alte Zähler ermittelt NutriTrack vor abhängigen Versionsvorgängen den höchsten nachweisbar bekannten Stand. [Genehmigung und Status](PROJEKTSTATUS.md#genehmigte-datenbankänderung-m01m12)

@@ -85,6 +85,9 @@ Historisches Meilensteinraster der ursprünglichen Planung. Die aktuelle Entwick
 Die verbindliche Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md). Das Ernährungstagebuch mit individuellen Nährwertzielen hat Vorrang vor dem Rezeptmanager.
 
 ## 11. Abnahmekriterien
+
+Die Kriterien beschreiben das fachliche Soll der jeweiligen Funktionen. Welche Nachweise für eine Änderung erforderlich sind, regelt die [änderungsbezogene Prüfstrategie](TESTPLAN.md#änderungsbezogene-prüf--und-teststrategie). Der Katalog begründet keine pauschale manuelle Wiederholungsprüfung.
+
 - Installation und Offline-Neustart auf iPhone; zusätzlich Android und Desktop testen.
 - Bildimport aus Dateien/Nextcloud, Einzel- und Mehrfachauswahl; Originale unverändert; nachträgliche Bilder und Filter korrekt.
 - KI-Import deutscher Nährwerttabellen, Dezimalkommas, 100-g/ml-Basis, fehlenden Werten; manuelle Korrektur möglich.
@@ -430,7 +433,7 @@ Der Zwischenbuild `0.4.2-b002.1` entfällt auf ausdrückliche Entscheidung des A
 
 Beim Abschluss von b002 war E-027 genehmigt. Für E-026 standen damals die fachliche Ausarbeitung, die ernährungswissenschaftliche Prüfung und die Freigabe der Toleranzen, der Darstellung und der Umsetzung aus. Die Aufträge 1.0 und 1.1 vom 16.12.2026 legen die Bewertungsregeln fest und genehmigen die lokale Umsetzung. Eine medizinische Validierung lässt sich daraus nicht ableiten.
 
-**Lokaler Stand.** 33 Anforderungen für E-026 und fünf für E-027 sind umgesetzt. E-026-A01 präzisiert E-026-01 bis -03 und -24 bis -29. Sie zählt nicht zusätzlich. [Technische Prüfbereiche B003-T01 bis B003-T07](TESTPLAN.md#lokale-prüfungen-042-b003). Die Anwenderabnahme steht aus.
+**Abgenommener Stand vom 16.12.2026.** Alle 38 Anforderungen sind umgesetzt und [technisch verifiziert](TESTPLAN.md#lokale-prüfungen-042-b003), davon 33 für E-026 und fünf für E-027. E-026-A01 präzisiert E-026-01 bis -03 und -24 bis -29 und zählt nicht zusätzlich. Die [Abnahme auf dem iPhone in der öffentlichen TEST-Anwendung](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) ist mit 44/44 bestandenen Prüfpunkten abgeschlossen. Die PROD-Freigabe steht aus.
 
 #### Anforderungen und Zuordnung der lokalen Prüfungen
 
@@ -503,3 +506,106 @@ Jede Zelle nennt zuerst die optimale Abweichung und danach die äußeren Grenzen
 - Die bisherige absolute Kopie `nz-day:YYYY-MM-DD` bleibt unabhängig. Fehlende Zuordnung, zugewiesenes Profil und ausdrückliches „Ohne Zielprofil“ bleiben getrennt. Nur bei fehlender Zuordnung kann die automatische Standardprofilübernahme greifen. Eine Profilneuzuordnung ändert keine gespeicherte Toleranzmatrix.
 - Eine Schreibtransaktion umfasst `diary`, `targets`, `settings` und bei Produktauswahl auch `foods` und `nutrients`. Scheitert die erforderliche Tageskopie, entfällt auch der Eintrag. Keine neuen Felder in Tagebuchdatensätzen. Bestehende Tage ohne Kopie, auch der laufende b002-Tag, erhalten keine rückwirkende Zuordnung. Profiländerungen, Archivierung, Eintragsänderungen, letzte Löschung, Aktualisierung und spätere Vorlagenänderungen schreiben Tageskopien nicht um.
 - Die vorhandene vollständige Sicherung erfasst beide Stores. IndexedDB 1 mit 13 Stores, Backupformat 1 mit zwölf Export-Stores ohne `backups`, je 512 MiB komprimiert und entpackt. Keine Migration.
+
+## Erweiterungen nach der Abnahme von 0.4.2-b003
+
+Die ursprünglichen Wünsche und die Abnahme von b003 bleiben dem damaligen Stand zugeordnet. Der Auftrag 1.0 vom 17.12.2026 gibt E-026-A02 und E-028 für **0.4.2-b004** frei. Beide sind lokal umgesetzt und [technisch geprüft](TESTPLAN.md#lokale-prüfungen-042-b004). TEST-Bereitstellung und praktische Nutzung von b004 stehen aus.
+
+### E-026-A02 Individuelle Tageszuordnung des Ernährungs- und Trainingsziels
+
+Wer vor der ersten Buchung vergessen hat, das zentrale Ziel umzustellen, kann den gewählten Tag gezielt korrigieren. In b003 gilt E-026-10 mit ausschließlicher Anzeige im Tagebuch. Ab b004 erlaubt ausschließlich die bestätigte Einzelzuordnung eine Ausnahme. Das automatische Verhalten aus E-026-A01 bleibt erhalten. Das Öffnen eines Tages weist ihm kein Ziel zu.
+
+| ID | Verbindliches Verhalten ab b004 | Prüfung |
+|---|---|---|
+| A02-01 | Alle sechs bestehenden Modi in der Tagesbilanz auswählen. | T01 |
+| A02-02 | Vergangene, heutige, künftige, leere und bereits bebuchte Tage unterstützen. | T01 |
+| A02-03 | Wiederholt zuordnen, auch denselben Modus mit den jetzt gespeicherten Grenzen. | T01 |
+| A02-04 | „Für diesen Tag übernehmen“ öffnet die Bestätigung mit fest gebundenem Datum, Ziel und Folgen. Erst „Übernehmen“ speichert. | T01 |
+| A02-05 | Gültige Matrix und Version eigenständig speichern. „Individuell“ kopiert die zentral gespeicherten Werte, „Ohne Toleranzbewertung“ speichert die Deaktivierung. | T01, T02 |
+| A02-06 | Standardziel und individuelle Einstellungen unverändert lassen. | T01, T02 |
+| A02-07 | Nur das bestätigte Datum ändern. | T01, T02 |
+| A02-08 | Absolute Zielprofile und Tageskopien erhalten. Auch umgekehrt bleibt bei Profilwechsel die Ernährungskopie bestehen. | T02 |
+| A02-09 | Buchungen und Mahlzeiten sowie zugehörige Lebensmittel, Nährwertversionen und Bilder bewahren. | T02 |
+| A02-10 | Nach dem Speichern Ziel, Zonen, Optimalbereich und Bewertung direkt aktualisieren. Ohne absolute Vorgaben keine Toleranzbewertung. | T01 |
+| A02-11 | Historische Tage auch ohne gespeichertes Ernährungsziel ausdrücklich zuordnen. Keine automatische Rückwirkung. | T01 |
+| A02-12 | Die neuen Zuordnungen vollständig sichern und wiederherstellen. | T02 |
+| A02-13 | Veraltete Schreibversuche ablehnen, Vormerkungen eindeutig ablösen und Teilzustände bei Fehlern ausschließen. | T02 |
+| A02-14 | Abbruch und unbestätigte Auswahl verändern keine Daten. | T01 |
+
+**Speichern und Schutz.** Die App liest die Ernährungskopie und die Einstellungsrevision zusammen mit der Tagesansicht. Die Schreibtransaktion vergleicht den aktuellen Datensatz mit dem gelesenen Stand einschließlich einer eventuellen Revision. Das erfasst auch ältere Einträge ohne Revision, Vormerkungen und bisher fehlende Einträge. Für „Individuell“ prüft sie zusätzlich die Revision der Einstellungen und die Gültigkeit der Matrix. Fehlende oder ungültige Grenzen führen zu einem Hinweis ohne Ersatzziel. Bei Konflikten muss der Tag erneut geöffnet werden.
+
+Nur `targets` erhält unter `nz-nutrition:YYYY-MM-DD` die Tageskopie `nz-nutrition-v1` mit neuer `revision` (UUID), `assignedAt`, `date`, `mode`, `matrixVersion` und aufgelöster `matrix` (bei `none` weiterhin `null`). Die Kopie ersetzt gegebenenfalls `nz-pending-v1` am selben Schlüssel. Die App aktualisiert die Bilanz erst nach Transaktionsabschluss. Die Berechnung aus b003 und die automatische Standardprofilzuordnung bleiben erhalten. Auch das Löschen des letzten Eintrags lässt die Ernährungskopie bestehen.
+
+### E-028 Integrierte Versions- und Änderungshistorie
+
+Das mit b003 genehmigte Konzept ist in b004 als eigene Einstellungsseite umgesetzt. Die persönlichen Daten und die App-Historie sind getrennt. Es gibt keinen zusätzlichen Store und keine externe Abfrage.
+
+| ID | Verbindliches Verhalten ab b004 | Prüfung |
+|---|---|---|
+| E-028-01 | Eigene Seite unter Menü → Einstellungen → Versionshistorie im bestehenden Ansichtsverlauf. | T04 |
+| E-028-02 | Installierten Build und Umgebung aus `NutriTrackBuild` anzeigen. | T03, T04 |
+| E-028-03 | Belegte Änderungen seit dem ersten dokumentierten Stand rekonstruieren. | T03 |
+| E-028-04 | Versionen und Builds getrennt führen. Reine Dokumentations- und Abnahmestände erhalten keinen eigenen App-Eintrag. | T03 |
+| E-028-05 | Neueste Einträge zuerst anzeigen. | T03 |
+| E-028-06 | Nur passende Kategorien aus Neu, Erweitert, Verbessert, Korrigiert, Entfernt und Kompatibilität nutzen. | T03 |
+| E-028-07 | Jeden Eintrag einzeln aufklappen können. Beim ersten Öffnen ist der installierte Build aufgeklappt. | T04 |
+| E-028-08 | Alle sichtbaren Treffer gemeinsam öffnen oder schließen. | T04 |
+| E-028-09 | Ohne Beachtung der Großschreibung nach Version, Build, Titel, Beschreibung und Kategorie suchen. Treffer aufklappen und leere Ergebnisse melden. | T04 |
+| E-028-10 | Die gesamte Ansicht nach Installation und Aktualisierung offline bereitstellen. | T04 |
+| E-028-11 | Kurztexte ausschließlich in `CHANGELOG.md` pflegen und die Ableitung reproduzierbar prüfen. | T03 |
+| E-028-12 | App-Historie von persönlichen Sicherungen, Wiederherstellungen und einer späteren Rücksetzung trennen. | T02, T03 |
+| E-028-13 | Lesbare, mobile Darstellung in beiden Designs gewährleisten. | T04 |
+| E-028-14 | Nur geprüfte öffentliche Inhalte als Text anzeigen. Vertrauliche Angaben ausschließen. | T03 |
+| E-028-15 | Nur belegte Angaben und Datumsarten verwenden. Lücken offenlassen. | T03 |
+| E-028-16 | Künftige Funktionen ausschließen und keine lokale Entwicklung als Veröffentlichung darstellen. | T03 |
+
+**Quelle und Kompatibilität.** Die [Pflegeanleitung](README.md#versionshistorie-pflegen) beschreibt die deterministische Ableitung aus dem markierten Abschnitt in [CHANGELOG.md](CHANGELOG.md#versionshistorie-der-app). Der Generator prüft Struktur, Reihenfolge und neuesten Build. Die App lädt die abgeleitete JSON-Datei aus dem eigenen Anwendungsbestand, prüft den ersten Eintrag gegen den installierten Build und verwendet ausschließlich Textknoten für die Inhalte. Der bestehende Service Worker speichert Modul und JSON unter der Buildkennung. Die Historie bleibt bei einem Datenaustausch erhalten.
+
+## Weitere Planung nach 0.4.2-b004
+
+Für 0.4.2-b005 sind E-030 und E-031 vorgesehen. E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung. Die folgenden Einzelkonzepte erteilen keine technische Freigabe im Rahmen von b004.
+
+### E-029 Benutzerhandbuch als PDF
+
+**Verbindliche Abschlussanforderung des Auftraggebers.** Sobald der vorgesehene Funktionsumfang vollständig ist, gehört ein umfassendes deutschsprachiges PDF-Handbuch zur Anwendung. Es muss in der App aufrufbar, herunterladbar, druckbar und nach dem Download offline lesbar sein.
+
+Das Handbuch nennt seine eigene Version und die zugehörige App-Version. Ein navigierbares Inhaltsverzeichnis führt zu verständlichen Anleitungen mit geeigneten Bildschirmaufnahmen. Es behandelt Installation und Einrichtung, Lebensmittelverwaltung, KI-gestützte Nährwerterfassung, Ernährungstagebuch, Ziele, Rezepte, Statistik, Datensicherung und Wiederherstellung, Speicher- und Archivverwaltung sowie Fehlerbehebung. Bis zur Fertigstellung ergänzte Funktionen sind einzubeziehen. Bei späteren inhaltlich relevanten Änderungen ist das Handbuch zu aktualisieren.
+
+**Vorgeschlagener Zugang.** Menü → Hilfe und Informationen → Benutzerhandbuch.
+
+### E-030 Separate Bildersicherung mit logischen Dateinamen
+
+**Anwenderwunsch.** Bilder sollen außerhalb von NutriTrack einzeln auffindbar und zuordenbar sein. Der gesondert gekennzeichnete Export ergänzt die vollständige Datensicherung. Für eine vollständige Wiederherstellung bleibt das reguläre Backup erforderlich.
+
+**Anforderungen an den Export**
+
+- Gespeicherte Bildbytes und Qualität unverändert übernehmen, Bilder nicht neu komprimieren und die Originale in IndexedDB unverändert lassen. Dateiendung und Medientyp müssen zum tatsächlichen Bildformat passen.
+- Dateisystemverträgliche, eindeutige Namen bilden. Fehlende Marken, Sonderzeichen und gleichnamige Produkte berücksichtigen. Namenskollisionen und versehentliches Überschreiben verhindern.
+- Jede exportierte Datei zuverlässig dem Quelldatensatz zuordnen. Ein maschinenlesbares Manifest und ein lesbares CSV-Bildverzeichnis sollen Dateinamen sowie, soweit vorhanden, Produktkennungen, Bildarten, Datums- und Versionsangaben enthalten.
+
+**Vorschläge zur Auswahl und Ausgabe.** Unter **Menü → Datensicherung → Bilder exportieren** alle Bilder oder einzelne Bildarten auswählen. Dazu gehören Produkt- und Nährwertbilder sowie später unterstützte Rezeptbilder. Nur aktuelle oder auch historische Bildversionen berücksichtigen und archivierte Produkte ein- oder ausschließen. Vorgeschlagen ist ein ZIP-Archiv mit logisch gegliederten Ordnern und Exportnamen nach dem Muster `Marke_Produkt_Bildtyp_Datum_Version.Dateiendung`. Exportformat und Namensschema bedürfen der gesonderten fachlichen und technischen Freigabe.
+
+### E-031 Differenzierte Rücksetz- und Löschfunktionen
+
+**Anwenderwunsch.** Eine zentrale Verwaltung soll den Umfang einer Rücksetzung oder Löschung wählbar machen. Die Einzelaktionen und Löschsperren des abgenommenen Stands einschließlich E-025-A01 bleiben gültig. Mehrfachlöschungen sind in b003 nicht freigegeben.
+
+| Bereich | Gewünschter Umfang |
+|---|---|
+| Einstellungen | Einzelne oder alle persönlichen Einstellungen zurücksetzen. Ernährungs- und Trainingsziel auf die Werkseinstellung zurücksetzen. Individuelle Toleranzen sowie einzelne oder alle KI-Prompts zurücksetzen. |
+| Ernährungstagebuch | Einen Tag, einen Zeitraum einschließlich beider Grenztage oder das gesamte Tagebuch löschen. |
+| Lebensmittel, Nährwertzielprofile und künftig unterstützte Rezepte | Pro Datensatzart einen einzelnen Datensatz, eine Auswahl oder alle Datensätze löschen. |
+| Archiv und Sicherungen | Löschung archivierter Datensätze und interner Sicherungen verwalten. |
+| Werkseinstellungen | Alle persönlichen Anwendungsdaten entfernen und die Standardwerte wiederherstellen. |
+
+**Vorschlag für die Bedienung.** Unter **Menü → Speicherverwaltung → Daten zurücksetzen** sind fünf Stufen denkbar. Sie reichen von einzelnen Einstellungen über einzelne oder ausgewählte Datensätze, Teile eines Datenbereichs und vollständige Datenbereiche bis zur vollständigen Rücksetzung auf Werkseinstellungen.
+
+**Verbindliche Schutzprinzipien für die Ausarbeitung**
+
+1. Der Anwender wählt die betroffenen Daten ausdrücklich aus. Eine Vorschau nennt Datensätze, Abhängigkeiten und Folgen. Bestehende Löschsperren beachten. Keine stillen Folgelöschungen oder Eingriffe in unbeteiligte Datensätze.
+2. Umfangreiche zerstörende Eingriffe setzen eine externe Sicherheitskopie voraus. Die ausdrückliche Bestätigung muss zum Umfang passen. Umfangreiche oder unumkehrbare Löschungen erfordern eine zusätzliche Bestätigung.
+3. Soweit technisch möglich transaktional ausführen. Nach einem Transaktionsfehler darf kein teilweise gelöschter Bestand verbleiben. Der Abschlussbericht unterscheidet gelöschte, zurückgesetzte und geschützte Datensätze.
+4. Bei selektiven Eingriffen bleiben unabhängige historische Daten erhalten. Das Löschen von Lebensmitteln ändert keine Tagebucheinträge, das Löschen von Profilen keine Tageszielkopien. Das Zurücksetzen zentraler Ziele oder Toleranzen ändert keine historischen Ernährungskopien. Zurückgesetzte KI-Prompts verändern keine bereits erfassten Nährwertdaten.
+5. Beim ausdrücklichen Löschen eines ganzen Tagebuchtags werden auch seine Mahlzeitenstruktur und die ihm zugeordneten Tageszieldatensätze gelöscht.
+6. Bei vollständiger Rücksetzung bleiben Anwendungsdateien, installierte Buildinformationen, Umgebungskennzeichnung, integrierte Versionshistorie und Handbuch verfügbar. Externe Sicherungen und exportierte Dateien bleiben unangetastet.
+
+Vor der Umsetzung müssen der genaue Löschumfang, die Abhängigkeitsregeln, die Sicherungspflichten und die Bestätigungsschritte im Detail gesondert genehmigt werden.

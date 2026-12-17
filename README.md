@@ -3,9 +3,17 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokaler Entwicklungsstand 0.4.2-b003
+## Lokaler Entwicklungsstand · 0.4.2-b004
 
-Die lokale Fassung ergänzt die Toleranzbewertung. In TEST läuft weiterhin `0.4.2-b002`, in PROD `0.4.1-b005`. Die Bereitstellung und die Anwenderabnahme von b003 stehen aus.
+Die vier [gezielten technischen Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) für b004 sind abgeschlossen. Die TEST-Bereitstellung steht aus. In TEST läuft weiterhin `0.4.2-b003`, in PROD `0.4.1-b005`. Für b004 liegt keine Anwenderabnahme vor.
+
+- **Ernährungsziel für einen Tag ändern.** Wähle unter **Heute** das Datum und öffne in der Tagesbilanz **Ernährungsziel zuordnen**. Wähle das gewünschte Ziel, tippe auf **Für diesen Tag übernehmen**, prüfe Datum und Auswahl und bestätige mit **Übernehmen**. Das funktioniert auch für frühere und künftige Tage. Standardziel, Nährwertzielprofil und Lebensmittel bleiben unverändert.
+- **Eigene Grenzen übernehmen.** Bei „Individuell“ kopiert die App die unter **Menü → Einstellungen → Ernährungs- und Trainingsziel** gespeicherten Grenzen. Du kannst dieselbe Auswahl erneut bestätigen, um zwischenzeitlich geänderte Grenzen für diesen Tag zu übernehmen. „Ohne Toleranzbewertung“ schaltet die Bewertung nur für das gewählte Datum aus.
+- **Versionshistorie durchsuchen.** Unter **Menü → Einstellungen → Versionshistorie** steht der installierte Build oben. Suche nach Version, Build, Titel, Kategorie oder Änderung. Die Schaltflächen zum Auf- und Zuklappen wirken auf die Treffer. Die Historie ist nach erfolgreicher Installation offline verfügbar.
+
+## In TEST abgenommen · 0.4.2-b003
+
+Am 16.12.2026 bestätigte der Anwender auf seinem iPhone in der öffentlichen TEST-Anwendung **44/44 Prüfpunkte in allen fünf Bereichen**. Die Abnahme ist abgeschlossen. Es gibt keine offenen Anwenderprüfpunkte, neu gemeldeten Fehler oder blockierenden Befunde. **PROD bleibt auf `0.4.1-b005`**. Die Produktivfreigabe für 0.4.2 steht aus.
 
 - Unter **Menü → Einstellungen → Ernährungs- und Trainingsziel** gilt zunächst **Body Recomposition**. Zur Wahl stehen auch Körperfettabbau, Muskelaufbau, Gewichtserhaltung, Individuell und Ohne Toleranzbewertung. Für individuelle Grenzen lässt sich eine Vorlage übernehmen. Gespeicherte eigene Werte bleiben beim Wechsel erhalten.
 - **Heute → Tagesbilanz** zeigt das Ernährungsziel und das Nährwertzielprofil getrennt. Das Profil liefert die manuell festgelegten Mengen. Das Ernährungsziel liefert nur die prozentualen Toleranzen. Ohne absolute Vorgabe gibt es keine Bewertung.
@@ -13,9 +21,9 @@ Die lokale Fassung ergänzt die Toleranzbewertung. In TEST läuft weiterhin `0.4
 - Im Energiering und in den drei Makrobalken markieren Punkt und Strich die Aufnahme und das genaue Ziel. Grün bedeutet optimal, Gelb tolerierbar und Rot deutliche Abweichung. Die App nennt den Status auch in Worten. Bei einer Mindestmenge von 200 g Eiweiß können 195 g im optimalen Bereich liegen und dennoch 5 g fehlen. Die Bereiche sind anwendungsspezifische Regeln und keine medizinischen Empfehlungen.
 - Das Design lässt sich unter **Menü → Einstellungen → Erscheinungsbild** umschalten. Die Wahl bleibt gespeichert. Der zusätzliche Schalter in der Kopfzeile entfällt.
 
-[38 Anforderungen und Toleranzmatrix](PFLICHTENHEFT.md#042-b003) · [Lokale Prüfungen](TESTPLAN.md#lokale-prüfungen-042-b003)
+[38 Anforderungen und Toleranzmatrix](PFLICHTENHEFT.md#042-b003) · [Technische Prüfung (7/7)](TESTPLAN.md#lokale-prüfungen-042-b003) · [Bereitstellung (3/3) und iPhone-Abnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003)
 
-## TEST-Stand 0.4.2-b002
+## Vorheriger TEST-Stand 0.4.2-b002
 
 Am 16.12.2026 schloss der Anwender die Abnahme in der installierten TEST-PWA auf dem iPhone ab. **47/49 Prüfpunkte bestanden.** Die beiden Abweichungen bei der Navigation hat der Anwender ausdrücklich akzeptiert. Es gibt keine blockierenden Fehler. PROD bleibt auf `0.4.1-b005`.
 
@@ -52,10 +60,27 @@ Danach [http://127.0.0.1:3000/](http://127.0.0.1:3000/) öffnen. Falls Port 3000
 
 Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der lokale Loopback-Aufruf ist für Prüfungen auf demselben Rechner vorgesehen. Backup-, Wiederherstellungs- und Löschtests mit isolierten Browserprofilen und Testdaten durchführen.
 
+### Prüfung und Abnahme
+
+Codex prüft Änderungen und unmittelbar betroffene Schnittstellen. Die ChatGPT-Projektleitung bewertet die Nachweise. Nach genehmigter TEST-Bereitstellung entscheidet der Auftraggeber bei der praktischen Nutzung selbst über Stichproben. Umfangreiche manuelle Pflichtlisten entfallen. Für gezielte Rückfragen am Gerät und alle Freigaben gelten die [Projektregeln](AGENTS.md#änderungsbezogene-prüf--und-teststrategie) und der [Testplan](TESTPLAN.md#änderungsbezogene-prüf--und-teststrategie).
+
+### Versionshistorie pflegen
+
+Die [Versionshistorie der App](CHANGELOG.md#versionshistorie-der-app) ist die einzige redaktionelle Quelle für die Ansicht. Bei einem neuen Anwendungsbuild den neuesten Eintrag zwischen den Markierungen `begin app-history` und `end app-history` voranstellen. Für den Titel die bestehende Form `### Build – Titel` verwenden. Danach folgt der belegte Stand (Entwicklung, TEST oder PROD), gegebenenfalls mit ` · TT.MM.JJJJ`, und je Änderung eine Zeile wie `- **Neu** Kurzbeschreibung`. Nur belegte öffentliche Angaben und die sechs Kategorien des [Pflichtenhefts](PFLICHTENHEFT.md#e-028-integrierte-versions--und-änderungshistorie) verwenden. Interne Nachweise und reine Dokumentationsänderungen bleiben außerhalb des Abschnitts.
+
+Nach Änderungen an diesem Abschnitt oder der Buildkennung mit Node.js im Projektstamm erzeugen und vor der Freigabe prüfen.
+
+```sh
+node scripts/generate-history.mjs
+node scripts/generate-history.mjs --check
+```
+
+`js/releases.json` gehört zum Anwendungsstand und wird nie von Hand gepflegt. Vor einer Veröffentlichung auch die generierten Texte auf vertrauliche Angaben prüfen. Nachträgliche Abnahmen und Veröffentlichungen eines bereits freigegebenen Builds im technischen Changelog dokumentieren. Die Anzeige beim nächsten genehmigten Build aktualisieren. Der lokale Start und die installierte App benötigen kein Node.js.
+
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b002`, Snapshot `ee14701aedcf0e6e1a7dd6bf84a688e7b34aab30`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b003`, Snapshot `749cf1cd80b93c274ccb8f879ece4eccc216e3b6`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 

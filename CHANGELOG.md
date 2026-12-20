@@ -1,5 +1,22 @@
 # Änderungshistorie
 
+## 0.4.4-b004 – Integrierter TEST-Kandidat
+
+- b001 ergänzt den gemeinsamen Produkteditor in fünf Auswahlwegen und trennt Datensicherung und KI-Massenerfassung. b002 ergänzt historische Berichte samt lokalem PDF. b003 integriert das Benutzerhandbuch und Kontexthilfen. b004 führt alle vier Pakete mit [gezielten Nachweisen](TESTPLAN.md#nt044) zusammen.
+- Nachtrag zu 0.4.3-b012. Nach der PROD-Veröffentlichung bestätigte der Auftraggeber die erfolgreiche praktische Abnahme. Keine zusätzlichen Einzelmessungen gemeldet.
+
+
+## 0.4.3-b012 – Datum und kompakte Darstellung
+
+- B012-01 und B012-02 lokal umgesetzt. Datum und Wochentag über drei Tagesaktionen zusammengefasst. Kompakt verwendet zentral kleinere Textgrößen und Abstände bei unveränderten Mindestgrößen der regulären Schaltflächen.
+- [Gezielte Prüfung](TESTPLAN.md#b012) einschließlich b011-Update, Datenvergleich und Offline-Start. Direkte PROD-Veröffentlichung vorbereitet.
+
+## 0.4.3-b011 – Gerichte bearbeiten und als Rezept speichern
+
+- B011-01 bis B011-06 lokal umgesetzt und [gezielt geprüft](TESTPLAN.md#b011). Keine öffentliche Bereitstellung. Datenbankversion 4 und Sicherungsformat 1 unverändert.
+- Teilsummen direkt am Nährwert. Gemeinsame Eingabe für Gerichte und Rezepte, leere Suche für neue Zutaten, bearbeitbare Buchungen mit Nachschlag und unabhängige Übernahme als Vorlage.
+- b010 wurde laut Auftraggeber im technischen und praktischen Prüfumfang abgenommen. Der abgeschlossene PROD-Wechsel auf den getrennten Anwendungsbaum und die neue risikoorientierte Freigaberegel sind im [Projektstatus](PROJEKTSTATUS.md) festgehalten.
+
 ## 0.4.3-b010 – Technisch abgenommene Bildkorrektur
 
 - Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei passender Lebensmittelzuordnung das aktuelle Produktbild als gekennzeichnete Vorschau. Aufruf der bestehenden Großansicht. Historische Bilder und ausdrücklich leere Bildzuordnungen behalten Vorrang.
@@ -418,9 +435,36 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.4-b004 – Berichte, Handbuch und direkte Produkterfassung
+Entwicklung
+- **Neu** Alle Funktionen zusammen verfügbar. Die Hilfe öffnet sich über das i in der aktuellen Ansicht.
+
+### 0.4.4-b003 – Benutzerhandbuch
+Entwicklung
+- **Neu** Kontexthilfe, Suche und vollständiges Handbuch als PDF sind offline verfügbar.
+
+### 0.4.4-b002 – Statistik und Berichte
+Entwicklung
+- **Neu** Tage, Kalenderwochen und Monate aus dem Tagebuch auswerten und als PDF speichern.
+
+### 0.4.4-b001 – Produkte direkt erfassen
+Entwicklung
+- **Neu** Bei der Auswahl ein neues Produkt anlegen. Datensicherung und KI-Massenerfassung sind im Menü getrennt.
+
+
+### 0.4.3-b012 – Datum und kompakte Darstellung
+Entwicklung
+- **Verbessert** Das Tagebuch zeigt Wochentag und Datumsfeld gemeinsam über den drei Schaltflächen für den Tageswechsel.
+- **Verbessert** Kompakt verwendet kleinere Schrift und Abstände bei weiterhin großen Bedienflächen.
+
+### 0.4.3-b011 – Gerichte bearbeiten und als Rezept speichern
+PROD · 20.12.2026
+- **Erweitert** Gebuchte Gerichte lassen sich mit Zutaten, Gefäß und Verzehr korrigieren oder als unabhängige Vorlage speichern.
+- **Verbessert** Gerichte und Rezepte verwenden gemeinsame Eingabefelder. Jede neue Zutat startet mit einer leeren Suche.
+- **Verbessert** Die Mahlzeitenübersicht zeigt Teilsummen gezielt beim betroffenen Nährwert an.
 
 ### 0.4.3-b010 – Vorschau für ältere Tagebucheinträge
-Entwicklung
+PROD · 20.12.2026
 - **Korrigiert** Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei verfügbarer Zuordnung eine klar gekennzeichnete aktuelle Produktvorschau.
 
 ### 0.4.3-b009 – Schutz offener Entwürfe beim Versionswechsel

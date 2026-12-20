@@ -1,4 +1,26 @@
 # nutritrack
+
+## 0.4.4-b004 · Kandidat für TEST
+
+Im Tagebuch oder in der Zutatenliste „+ Neues Produkt erfassen“ wählen. Speichern kehrt zur Auswahl zurück. Den Verbrauch anschließend bewusst buchen. Menü → Datensicherung schützt den vollständigen Bestand. Menü → KI-Massenerfassung enthält den getrennten Ablauf für die externe Bearbeitung der Produktdaten. Auch der KI-Import ersetzt den vollständigen exportierten Bestand.
+
+Statistik öffnet den laufenden Monat. Berichtsart und Datum wählen, für mehrere Abschnitte den jeweiligen Zeitraum vormerken. PDF lokal erstellen, dann sichern, öffnen oder bei Geräteunterstützung teilen. Das i öffnet Hilfe zur Ansicht. Menü → Benutzerhandbuch enthält die Suche und die komplette PDF. [Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) · [Prüfstand](TESTPLAN.md#nt044) · [Projektstatus](PROJEKTSTATUS.md)
+
+
+## Lokaler Stand 0.4.3-b012
+
+Im Tagebuch steht das Datumsfeld neben dem Wochentag. Die drei Schaltflächen darunter wechseln zum Vortag, zu heute oder zum nächsten Tag. Unter Menü → Einstellungen → Erscheinungsbild bleibt „Kompakt“ eine freiwillige Auswahl neben „Standard“. [Projektstatus](PROJEKTSTATUS.md)
+
+## Lokaler Stand 0.4.3-b011 · Gerichte & Rezepte
+
+Im Tagebuch bei der Mahlzeit das Plus wählen. Bei einem neuen Gericht legt das anfangs leere Kästchen „Als Rezept speichern“ auf Wunsch beim Buchen eine Vorlage an. Ein Entwurf zählt erst mit „Verzehr buchen“. Bei Rezepten das tatsächliche Gewicht prüfen. Als Standard gilt „Nur diese Zubereitung“. Zum Aktualisieren einer Vorlage die ausdrückliche Auswahl und Bestätigung verwenden.
+
+- Über „Gericht bearbeiten“ die gebuchte Zubereitung oder den eigenen Anteil ändern. Geänderte Tara gilt nur für diese Buchung. Im Gewichtsmodus das Gewicht mit Gefäß oder direkt das Nettogewicht ohne Gefäß angeben. Bei Portionen sind Bruchteile möglich. „Nachschlag addieren“ und dann „Änderungen speichern“ zählt den Gesamtverzehr genau einmal.
+- Über „Als Rezept speichern“ eine bestehende Buchung als Vorlage öffnen und „Rezept speichern“ wählen. Die Vorlage enthält das ganze Gericht ohne persönliche Verzehrangaben. Bei bereits verknüpften Vorlagen gibt es eine bewusste Variante. Weitere Varianten lassen sich im Manager duplizieren.
+- Unter „Rezepte“ öffnet sich „Gerichte & Rezepte“. Kategorie, Beschreibung und Notizen sind optional. Zutaten lassen sich in der Liste bearbeiten. „Zutat hinzufügen“ beginnt eine neue Suche.
+- „≥“ bezeichnet eine bekannte Teilsumme. Der Strich kennzeichnet einen unbekannten Wert. Einzelheiten stehen in der Mahlzeitenbilanz.
+
+**Sicherung vor dem Wechsel** Alle älteren Fenster schließen, vorher eine aktuelle b010-Vollsicherung extern aufbewahren. Neue b011-Daten mit einem kompatiblen Build sichern und wiederherstellen. Der b010-Prüfer versteht die ergänzten Datensatzfelder nicht vollständig. [Freigabestand und Grenzen](PROJEKTSTATUS.md)
 Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.

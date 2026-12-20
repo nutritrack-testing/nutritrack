@@ -1,6 +1,119 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b010 · technisch abgenommen
+## Maßgeblicher Stand · 0.4.4-b004 · lokal technisch geprüft
+
+Der [verbindliche Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) genehmigt AP-06 bis AP-09, die Git-Integration auf `develop/0.4.4` und die einmalige bedingte Veröffentlichung in TEST. Der Auftraggeber bestätigte die erfolgreiche praktische Abnahme des produktiven b012. Der folgende frühere Bericht beschreibt den Stand zum damaligen Veröffentlichungszeitpunkt.
+
+- Basis `develop/0.4.3` auf `59136e8944f417a6d89ea8e62b866aceba9fa87b`, Tree `7c73c730120d49fa608d45c471c54b2cd7c53331`. Arbeitskopie auf neuem lokalem `develop/0.4.4`. Bisherige Freigaben, Archivstände und Originalkonzeptionen erhalten.
+- [Nachweismatrix](docs/0.4.4/Fachkonzeption.md) und [Prüfbericht](TESTPLAN.md#nt044). b001, b002 und b003 intern gesichert. b004 integriert und technisch gezielt geprüft. Kein Versionswechsel der Datenbank oder der Sicherung.
+- Vor Git und TEST externe Ablage des vollständigen Projektpakets und aktuelle externe TEST-Datensicherung bestätigen. Noch kein öffentlicher b004-Nachweis. Erst danach Git, einmaliger TEST-Snapshot mit bekannter AP05-Anonymisierung und Bereitstellungsprüfung.
+- TEST bisher 0.4.3-b010 auf `f2a469302a54562545bf12f4fc437a6e7e8abf4b`. PROD bleibt 0.4.3-b012 auf `prod-pages` bei `dfd6f044784057fc8362065cb8a6305448344573`. Keine Änderung an main.
+- Die praktische TEST-Abnahme steht aus. Native Wiederherstellung und F-008 bleiben offen. Eine PROD-Veröffentlichung braucht einen eigenen Auftrag. Für jede weitere Funktionsänderung gelten die Handbuch- und Prüfpflichten aus AGENTS.md.
+
+
+## Historischer Stand · 0.4.3-b012 · in PROD veröffentlicht
+
+> Ich bestätige die dauerhafte externe Sicherung des b012-Komplettpakets einschließlich SHA-256-Datei sowie die vollständige externe Sicherung meines aktuellen b011-PROD-Datenbestands.
+>
+> Ich nehme NutriTrack 0.4.3-b012 im nachgewiesenen technischen Prüfumfang ab und genehmige die Git-Integration auf develop/0.4.3 sowie die unmittelbare PROD-Veröffentlichung über prod-pages einschließlich abschließender Bereitstellungsprüfung und Dokumentation.
+>
+> TEST bleibt unverändert. Keine zusätzlichen Programmänderungen oder Wiederholungsprüfungen.
+
+Die Abnahme gilt für die [gezielten Nachweise](TESTPLAN.md#b012) aus dem Entwicklungsauftrag B012-01 und B012-02. Archiv-SHA-256 des extern gesicherten b012-Komplettpakets `9e2b4373499b5a5392f4e9373072b3f8285c99fbf1d3ecb3de878b42668d685f`. Gesamtfingerabdruck der 98 abgenommenen Dateien `e5abc2d4909cb941d6f87a1f3eac51f326948abbdd5a40defa83431aafd9eefd`.
+
+| Referenz | Ergebnis |
+| --- | --- |
+| Abgenommener Entwicklungsstand | `41a5fba766aedc770c603d23cf5df3153f5fa034`, Tree `7963ea0595dd078b6ae58871b4c42457235335ad` |
+| Aktives PROD | `prod-pages` auf `dfd6f044784057fc8362065cb8a6305448344573`, Tree `286cb60d9cf22f759614794a30e67079b11a1ff7` |
+| Vorheriger PROD-Stand und Elterncommit | `579946df1a2c83cbbbed7dd9a88f6154bc0ebd81` |
+| GitHub Pages | [Workflow 50622514233](https://github.com/mabsam51/nutritrack/actions/runs/50622514233), Build 1485142807 und Deployment 8704116844 erfolgreich |
+| Adresse | https://mabsam51.github.io/nutritrack/ |
+| TEST | b010, `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, Deployment 8699560632, unverändert |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5`, unverändert |
+
+Alle 56 Dateien des veröffentlichten Git-Trees stimmen nach Pfad, Modus und Blob-ID mit dem geprüften Kandidaten überein. 55 Dateien sind bytegleich mit den b012-Laufzeitquellen, dazu kommt die leere `.nojekyll`. Gesamtfingerabdruck `c462dca93ea4c20663d6a3ee6b5711b422ead2df73722dd8bc58aca7e5d618cd`. Die per GitHub-API gelesene Builddatei weist b012 aus und stimmt byteweise überein. Datenschutzprüfung ohne Befund. Veröffentlichung mit neutraler Identität und der bestehenden Pages-Quelle.
+
+GitHub bestätigt das erfolgreiche Deployment. Der öffentliche HTTPS-Abruf und der Artefakt-Download waren in Codex mit HTTP 403 gesperrt. Für Offline-Start und Cache gilt der bereits bestandene Nachweis unter simulierter PROD-Origin mit 54 von 54 Ressourcen. Native iPhone-Prüfungen bleiben offen. Die externe Ablage des ergänzenden Abschlussarchivs steht noch zur Bestätigung aus. Die bestätigte externe Sicherung des abgenommenen b012-Pakets bleibt bestehen.
+
+
+## Historischer Prüfstand · 0.4.3-b012 vor PROD
+
+Der Auftraggeber genehmigte die vollständige Umsetzung von B012-01 und B012-02 gemäß Entwicklungsauftrag und die Vorbereitung einer direkten PROD-Veröffentlichung nach erfolgreicher technischer Prüfung. Der PDF-Auftrag liegt im Prüfarchiv. [Anforderungen](PFLICHTENHEFT.md#b012) · [Prüfbilanz](TESTPLAN.md#b012).
+
+| Umgebung | Stand |
+| --- | --- |
+| Lokaler Kandidat | 0.4.3-b012 in einer getrennten Arbeitskopie |
+| develop/0.4.3 | `fe6f08ed264fd44c55f46f89ae592de0112e0315` |
+| PROD auf prod-pages | 0.4.3-b011, `579946df1a2c83cbbbed7dd9a88f6154bc0ebd81`, Deployment 8701752392 |
+| TEST | 0.4.3-b010, `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, Deployment 8699560632 |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+Der vorbereitete Pages-Baum umfasst dieselben 56 Pfade wie b011. 55 Dateien sind bytegleich mit den b012-Laufzeitquellen, dazu kommt die leere `.nojekyll`. Gesamtfingerabdruck `c462dca93ea4c20663d6a3ee6b5711b422ead2df73722dd8bc58aca7e5d618cd`. Die Datenschutzprüfung blieb ohne Befund. Native iPhone-Prüfung und öffentliche Bereitstellung von b012 stehen aus.
+
+Nach der risikoorientierten Freigaberegel wird die direkte PROD-Veröffentlichung empfohlen. Vor dem Push sind die externe Ablage des b012-Archivs, eine aktuelle externe Vollsicherung der persönlichen b011-PROD-Daten und die konkrete Git- und PROD-Freigabe zu bestätigen.
+
+## Historische PROD-Referenz · 0.4.3-b011
+
+> Die technische Abnahme, die externe Sicherungsbestätigung sowie die Git- und PROD-Freigabe liegen vor.
+>
+> Integriere den abgenommenen b011-Stand auf develop/0.4.3 und veröffentliche ihn unmittelbar über prod-pages.
+>
+> Verifiziere das erfolgreiche Deployment, die Buildkennung, die Integrität der Anwendungsressourcen und den unveränderten TEST-Stand.
+>
+> Dokumentiere die Freigabe und Veröffentlichung verbindlich gemäß PS-01 bis PS-15.
+>
+> Keine erneute TEST-Bereitstellung, keine Wiederholung bereits bestandener Prüfungen, keine weiteren Programmänderungen oder Umstrukturierungen.
+
+Die Freigabe bezieht sich auf den im vorherigen Bericht genannten Stand und die dort genannten externen Sicherungen. Die technische Abnahme stützt sich auf die sieben gezielten Prüfgruppen im [Testplan](TESTPLAN.md#b011). Archiv-SHA-256 des freigegebenen Komplettpakets `c8272a6950ce32f238c94e2e2af1d114071a11b0cd6cbce7d942cf3e9d3d4ad2`. Gesamtfingerabdruck der 98 abgenommenen Dateien `6cb8cc9cc37b3943a9759303e4083cbf96bb9b5529cbbba241d4df1f3317ced4`.
+
+| Referenz | Beleg |
+| --- | --- |
+| Abgenommener Entwicklungsstand | `0fd987c72d96c43e0eccb3c89dd33beb2a9ca06f`, Tree `3a5a645f11f0a2e0046b4a6846262378eb4231e3` |
+| Aktives PROD | `prod-pages` auf `579946df1a2c83cbbbed7dd9a88f6154bc0ebd81`, Tree `ba936f9864990695e0552ab72e19d4f1d8e05c7c`, 56 Dateien |
+| Vorheriger PROD-Stand | `647bacfb5f38178b901f2ed6ddff840fbaba9be0`, einziger Elterncommit des neuen Snapshots |
+| GitHub Pages | [Workflow 50603571237](https://github.com/mabsam51/nutritrack/actions/runs/50603571237) erfolgreich, Build 1484690649 und Deployment 8701752392 erfolgreich für denselben Commit |
+| Adresse | https://mabsam51.github.io/nutritrack/ |
+| TEST | `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, Deployment 8699560632, unverändert |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5`, unverändert |
+
+Der veröffentlichte Baum enthält 55 bytegleiche Quellen aus dem abgenommenen Stand und die leere `.nojekyll`. Alle 56 Modi und Blob-IDs stimmen mit der GitHub-Tree-API überein. Die über die API abgerufene Builddatei stimmt byteweise überein und weist `0.4.3-b011` aus. Gesamtfingerabdruck des Pages-Baums `220024cb3ede7a580d676967c1582985a1a30c5ebbbc9713751931a10e47eebf`. Die Datenschutzprüfung des öffentlichen Baums blieb ohne Befund. Veröffentlichung mit neutraler Identität und unveränderter Pages-Quelle.
+
+GitHub bestätigt das erfolgreiche Deployment. Der direkte HTTPS-Abruf und der Artefakt-Download waren aus Codex gesperrt. Die bereits geprüfte simulierte PROD-Origin bleibt ein eigener Nachweis. Native iPhone- und Safari-Prüfungen, native Wiederherstellung und F-008 unter Speicherlast bleiben offen.
+
+Die verbindliche Freigabe- und Bereitstellungsdokumentation wird separat auf `develop/0.4.3` geführt. Die Bestätigung der dauerhaften externen Ablage des ergänzenden Abschlussarchivs steht aus. Die bereits bestätigte Sicherung des abgenommenen Pakets bleibt erhalten.
+
+
+## Historischer Prüfstand · 0.4.3-b011 vor PROD
+
+20.12.2026 · Genehmigung des Auftraggebers zum gebündelten Entwicklungsauftrag
+
+> Ich genehmige die vollständige Umsetzung von B011-01 bis B011-06 gemäß beigefügtem Entwicklungsauftrag sowie die Anwendung des neuen risikoorientierten Freigabeverfahrens.
+>
+> Bearbeite alle sechs Punkte in einem Zug. Konzentriere die technischen Prüfungen auf die tatsächlich geänderten Funktionen und die Datenintegrität.
+>
+> Bereite bei erfolgreichen Prüfergebnissen die direkte PROD-Veröffentlichung über prod-pages vor, ohne erneute öffentliche TEST-Bereitstellung.
+>
+> Keine unnötigen Wiederholungsprüfungen, keine zusätzlichen Optimierungen und keine Umstrukturierungen. Informiere mich unmittelbar bei einem tatsächlichen sicherheitskritischen Hindernis.
+
+Alle sechs Punkte sind in der getrennten Arbeitskopie umgesetzt. Die [sieben gezielten Prüfgruppen](TESTPLAN.md#b011) bestanden in Chromium mit synthetischen Daten. Die historischen Anforderungen und Entscheidungen bleiben erhalten. Die bereits technisch geprüften Pfade für DB4, Sicherungsformat 1 und die beiden 512-MiB-Grenzen wurden nicht geändert. Neue optionale Angaben in den Datensätzen erfordern einen kompatiblen Leser. Eine b010-ZIP ließ sich in b011 wiederherstellen. Der b010-Prüfer lehnte die neue b011-Beispielsicherung ab. Rückfall durch einfaches Zurückschalten auf b010 nach neuen Schreibvorgängen vermeiden.
+
+| Bereich | Geprüfte Referenz |
+| --- | --- |
+| Quelle | `develop/0.4.3` auf `2a784e49d300f9d8bdbcaf19492ec2072e14e58e`, Tree `8ed543f5fa945ad56a77f493527b979a8e2cacf7` |
+| Aktuelles PROD | b010, `prod-pages` auf `647bacfb5f38178b901f2ed6ddff840fbaba9be0`, Workflow 50593105424, Deployment 8700430763 |
+| TEST | b010 auf `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, unverändert |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5`, unverändert |
+| Lokaler PROD-Kandidat | 56 Dateien einschließlich Lizenz und leerer .nojekyll, 55 Quelldateien bytegleich zur Arbeitskopie, keine internen Projektdokumente. Nur lokal unter simulierter PROD-Origin geprüft. |
+
+**Nächste Entscheidung.** Nach der [risikoorientierten Regel](AGENTS.md#risikoorientierte-freigabe-ab-b011) wird die direkte Veröffentlichung ohne erneute öffentliche TEST-Stufe empfohlen. Zuvor sind die externe Ablage des neuen Komplettpakets samt SHA-256, eine aktuelle externe Vollsicherung der persönlichen b010-PROD-Daten sowie Abnahme, Git-Integration und direkte PROD-Freigabe zu bestätigen. Weder der b010-Sicherungsnachweis vor dessen Veröffentlichung noch frühere Freigaben decken diese Schritte ab. Keine b011-Git-Integration, Veröffentlichung oder praktische Abnahme. Native Wiederherstellung und F-008 bleiben offen.
+
+### Rückblick auf b010 · Freigabe und Umstellung
+
+> Ich bestätige die vollständige externe Sicherung meines aktuellen PROD-Datenbestands, nehme NutriTrack 0.4.3-b010 im nachgewiesenen technischen und praktischen Prüfumfang ab und genehmige die PROD-Veröffentlichung einschließlich Datenbankmigration und abschließender Datenschutzprüfung. Die verbleibenden Prüfeinschränkungen nehme ich zur Kenntnis. TEST bleibt unverändert.
+
+Der Auftraggeber meldete die gezielten b010-iPhone-Prüfungen als bestanden. Für den separat genehmigten reinen Anwendungsbaum wurde die Quelle auf `prod-pages` im Stammverzeichnis umgestellt. Die frühere Pages-Bestätigung für b010 belegt erfolgreichen Build 1484437522 und das oben genannte Deployment auf https://mabsam51.github.io/nutritrack/. Die damalige Proxy-Sperre verhinderte einen direkten öffentlichen HTTPS-Test aus Codex. Die lokale Simulation ist separat ausgewiesen.
+
+## Historischer Stand · 0.4.3-b010 · technisch abgenommen
 
 > Ich nehme NutriTrack 0.4.3-b010 im nachgewiesenen technischen Prüfumfang vollständig ab.
 >

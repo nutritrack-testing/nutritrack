@@ -1,5 +1,56 @@
 # Testplan
 
+<a id="nt044"></a>
+## 0.4.4-b004 · Integrierte technische Prüfung
+
+Nachtrag zur Vorgängerversion. Der Auftraggeber bestätigt im Gesamtauftrag die erfolgreiche praktische Abnahme der produktiven 0.4.3-b012. Die nachfolgenden automatisierten Ergebnisse betreffen ausschließlich die neue Version.
+
+Isoliertes Chromium 156.0.8078.79 mit synthetischen Datensätzen. Die zugehörigen Skripte und Protokolle liegen im privaten Prüfpaket unter evidence/b004. Vorhandene Nachweise der unveränderten Datenbank, Löschlogik und Worker sind weiter anwendbar. Keine vollständige Wiederholung der früheren Fachtests.
+
+| Bereich | Erwartung, Methode und Beobachtung | Status |
+| --- | --- | --- |
+| AP-06 | paths.py und edges.py. Bei null Treffern im Tagebuch sowie bei neuen und bestehenden Gerichten und Rezepten genau ein neues Produkt trotz Doppelklick. Menge, Auswahl, Bilder, Entwurf, Gefäß und Verzehr geprüft. Abbruch erhält Eingaben und das zuvor bewusst gespeicherte Produkt. Injizierter Fehler beim letzten Produkt-Schreibaufruf ließ alle Stores unverändert. Versionskonflikt erkannt. Synthetisches Einzel-JSON mit Wechsel auf 100 ml und bewusster Übernahme. Zwischenzeitliche Archivierung sperrt Buchung. | PASS |
+| AP-07 | zipcheck.py. Zwei Menüwege, Vollsicherung, Wiederherstellung und synthetisch ergänzte KI-ZIP über die Oberfläche. Vergleich der zwölf exportierten Stores mit ZIP einschließlich Bildbytes. Interne Sicherung und eigener Prompt erhalten. Abgeschnittene ZIP abgelehnt. Sicherheitskopie, Abbruch, F-007-Konflikt, erneute Sicherung und erfolgreicher Import geprüft. | PASS |
+| AP-08 | stats.py. Laufender Monat als Standard, Zukunft ausgeschlossen. Leerer Monat, 29.02.2024, 2020-W53 und 2025-W01. Zwei erfasste Tage von sieben mit 200 und 100 kcal ergeben 300 und 150 kcal im Mittel. Bekannte Null für Fett, Eiweißmittel aus einem Tag, 4,5 mg Eisen, frühere Produktangaben, Tagesziel 200 kcal mit Optimalbereich 190–210 und Toleranz 180–220. Diagramme mit Lücken und abwählbare Details. Drei Zeiträume auf sechs Seiten offline. Vergleich aller 13 Stores unverändert. | PASS |
+| AP-09 | manual.py und edges.py. 50 Routenzuordnungen ohne fehlende Ziele, Dialoge und vier Editorhilfen, 16 Kapitelsprünge, Suche, Scrollposition, Auswahl und offene Formulare. Offline-Export bei aktiver Suche enthält alle 16 Kapitel. Alle Überschriften und Absätze per Textextraktion gegen die Inhaltsquelle abgeglichen. | PASS |
+| PDF | layout.py. Berichts-PDF mit sechs Seiten, Handbuch mit 17 und Langprobe mit 95 Seiten unabhängig geöffnet und gerendert. A4, Seitenzahlen und Inhaltsgrenzen überprüft. Bei mehr als 500 Seiten sicherer Abbruch ohne Datenänderung. | PASS |
+| Integration | integration.py. Regulärer Wechsel vom lokalen b012 und vom b010 auf lokal simulierter TEST-Origin mit je einem frischen Profil. 58 von 58 Cache-Antworten nach URL und SHA-256 abgeglichen. Offline-Neustart, Navigation, geschützter Entwurf mit Bild, Historie, Löschblockade und Datenvergleich aller 13 Stores. Je 320 und 390 Pixel, beide Dichten und Farbschemata. DB 4 und Format 1 mit zwölf Stores, Grenzwerte im unveränderten Validator gegengeprüft. | PASS |
+| Grenzen | iPhone und Safari, Teilen und Drucken am Gerät, native Wiederherstellung, externer KI-Dienst sowie F-008 bei echter Speicherlast nahe 512 MiB. | NOT RUN |
+
+Keine offene Fehlprüfung im geprüften Umfang. Die technischen Prüfungen ersetzen weder den öffentlichen Deploymentnachweis noch die praktische Abnahme.
+
+
+<a id="b012"></a>
+## 0.4.3-b012 · Gezielte Prüfung B012-01 und B012-02
+
+| Bereich | Ergebnis in isoliertem Chromium 156.0.8078.79 mit synthetischen Daten |
+| --- | --- |
+| Datum und Verlauf | PASS. Datumsfeld, Reihenfolge Vortag/Heute/Folgetag, Monats- und Jahreswechsel, 29. Februar, schneller Wechsel, Verlauf und Scrollwiederherstellung geprüft. Lokales Datum um 00:15 in Europe/Berlin weicht erwartungsgemäß vom UTC-Tag ab. Tageswerte und Zielanzeige blieben erhalten. |
+| Layout | PASS. Screenshots von b011 und b012 bei 320, 375 und 390 CSS-Pixeln, Standard/Kompakt, hell/dunkel, zusätzlich bei 320 Pixeln mit 180 Prozent Schrift. Eine Zeile für Datumsaktionen bei 375 und 390 Pixeln. Umbruch bei großer Schrift. Kein horizontaler Seitenüberlauf in den Stichproben. Mahlzeit, Produktliste und -editor, Gefäßeditor, Rezeptmanager und -editor, Gerichtseditor, Mahlzeitendialog und Großvorschau geprüft. |
+| Daten und Schutz | PASS. Inhaltsvergleich aller 13 Stores vor und nach Update und Datumsauswahl. Entwurf blieb verfügbar. Navigationsschutz sperrte den Wechsel bei abgelehntem Verwerfen. Datenbankdefinition, Sicherungslogik, Datenformat und Grenzen sind bytegleich zum Ausgangsstand. |
+| Aktualisierung und Offline | PASS. Regulärer Wechsel auf derselben isolierten Origin auf b012, 54 Cache-Ressourcen, Offline-Neustart und Datumswechsel. Separater lokaler Pages-Kandidat unter simulierter PROD-Origin mit b012, PROD-Kennung, Manifest und Offline-Neustart. |
+
+Native iPhone-Prüfung einschließlich System-Datumsauswahl und Eingabezoom sowie öffentliche Bereitstellungsprüfung wurden nicht durchgeführt. Der 16-px-Mindestwert und die Skalierung wurden im Stylesheet geprüft. Die b011-Nachweise zu Wiederherstellung und F-007 werden für die unveränderten Speicherpfade weiterverwendet.
+
+<a id="b011"></a>
+## 0.4.3-b011 · Gezielte Abschlussprüfung vom 20.12.2026
+
+Chromium 156.0.8078.79 mit Playwright, frische isolierte Profile, lokaler Server und synthetische Datensätze. Die Testgruppen teilen Abläufe. Der Auftrag verlangt keine vollständige Wiederholungsprüfung der Fachkonzeption. Die Nachweispfade beziehen sich auf das externe Komplettpaket.
+
+| Gruppe | Erwartung, Methode und Beobachtung | Ergebnis |
+| --- | --- | --- |
+| 1 · Nährwerte | b010 zeigte den pauschalen Text. b011 zeigte bei teilweise bekanntem Salz zusammengeklappt 240 kcal, E 8, KH 36 und F 0. Fehlendes Eiweiß ist bei der betroffenen Summe gekennzeichnet. Unbekannte Ballaststoffe und Fett 0 blieben getrennt. | PASS |
+| 2 · Zutaten | b010 behielt „Pas“ in der nächsten Suche. Per Touch im Manager und im Tagebuch mehrfach hinzugefügt. Suche und Menge leer, Einheit g statt der zuvor gewählten EL. Abbruch, Rückkehr aus der Produktanlage, Favoriten, zuletzt verwendete Produkte und vorhandene Werte geprüft. | PASS |
+| 3 · Buchung | Bei b010 waren nur Verzehr, Nachschlag, Zeit und Notiz änderbar. In b011 ergaben 2.385 g brutto abzüglich 1.000 g Tara 1.385 g netto. 385 g plus 150 g ergaben 535 g unter unveränderter ID. Alte Tara und Nährwertversion trotz geänderter Stammdaten erhalten. Zutaten entfernt und ergänzt, Menge, Einheit, Name, Bild und Gewicht korrigiert. Separate Einzel-Tara 1.020 g bei 1.500 g brutto, 240 von 480 g und 1,25 von 2,5 Portionen jeweils 250 kcal. | PASS |
+| 4 · Vorlagen | Checkbox bereits in b010 erfolgreich. In b011 Buchung mit Vorlage sowie nachträgliche Übernahme mit Doppelauslösung, Öffnen, unabhängige Änderung bis Version 2, Wiederverwendung, Bestätigung und Variante geprüft. Reine Vorlage ohne Referenzgrößen und Texte möglich. Fotos vergrößert. Tagesdaten bei Übernahme unverändert. | PASS |
+| 5 · Transaktionen | Zweite DB-Verbindung und veraltete Buchung, Vorlage und Gefäß. Fehlende Zutat, Nährwertversion, Bild und Mahlzeit sowie ungültige Mengen gesperrt. Erzwungene Fehler nach diary.add und diary.put einschließlich vorheriger Rezept- oder Bildschreibanforderungen. Alle 13 Stores nach Abbruch identisch. Bei zwei konkurrierenden Übernahmen genau eine erfolgreich. Abbruch, Archiv, Löschschutz und Erhalt des Entwurfs nach Vorlagenkonflikt geprüft. | PASS |
+| 6 · Bestand und ZIP | Wechsel b010 → b011 unter derselben Origin mit allen 13 Stores identisch. Separate b010-ZIP in b011 wiederhergestellt. b011-Vollbackup mit korrigierter Buchung und übernommener Vorlage, zwölf Stores und vier Bildern durch echten Restore und unabhängige CRC-, JSON- und Byteprüfung bestätigt. Lokale Schreibgeneration und interne Sicherung erhalten. F-007 sperrte nachträgliche Änderung bis zur neuen Sicherheitskopie. | PASS |
+| 7 · Mobil und offline | 375 × 812 CSS-Pixel, Standard und Kompakt jeweils hell und dunkel ohne horizontales Überlaufen in den Stichproben. Reguläres Update, Neustart und Änderung offline. Getrennter lokaler Pages-Kandidat unter simulierter PROD-Origin mit Manifest, richtiger Kennzeichnung, DB4 und 54 von 54 Cache-Ressourcen. | PASS |
+
+Belege in `evidence/` des Pakets. `repro.log` dokumentiert b010, `integration.log`, `conflicts.log` und `basis.log` die UI- und Transaktionsprüfungen, `vorZIP.json` und `nachZIP.json` die Inhalte einschließlich Blob-Prüfsummen. Technische Schreib- und Restore-IDs ändern sich beim erfolgreichen Restore planmäßig. `forward.log` und `older.log` trennen die Kompatibilitätsrichtungen. Der b010-Prüfer lehnte die neue b011-Test-ZIP wegen der zusätzlichen Datensatzfelder vor dem Schreiben ab. Der Betriebsweg für neue Daten erfordert b011 oder einen kompatiblen Nachfolger. Ältere Vollsicherung getrennt erhalten.
+
+NOT RUN für b011 sind öffentliche TEST- und PROD-Prüfung, native Safari- und iPhone-Prüfung einschließlich nativer Wiederherstellung sowie F-008 unter tatsächlicher Speicherlast nahe 512 MiB. Keine persönliche Datenbank verwendet. Die bisherigen Nachweise zu G1 bis G3, Migration, Schutzmechanismen und Größenlimits gelten für unveränderte Pfade weiter.
+
 <a id="bildvorschau-b010"></a>
 ## b010 · Aktuelle Produktvorschau im Tagebuch
 

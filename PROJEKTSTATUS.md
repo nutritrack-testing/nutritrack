@@ -1,6 +1,38 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b009 · technisch abgenommen
+## Maßgeblicher Stand · 0.4.3-b010 · technisch abgenommen
+
+> Ich nehme NutriTrack 0.4.3-b010 im nachgewiesenen technischen Prüfumfang vollständig ab.
+>
+> Ich bestätige die dauerhafte externe Sicherung des b010-Komplettpakets einschließlich der SHA-256-Prüfsummendatei sowie meines aktuellen TEST-Datenbestands.
+>
+> Ich genehmige die Abschlussdokumentation, Commit und Push ausschließlich auf develop/0.4.3 sowie nach erfolgreicher Integrationsprüfung die anschließende TEST-Bereitstellung mit erneuter Datenschutzprüfung und bisheriger AP05-Anonymisierung.
+>
+> PROD bleibt unverändert.
+
+Der abgenommene Implementierungsstand liegt in Commit `3040b5c48c5dc461a658a9c6bfbc4d398ef352f2` mit Git-Tree `10852dfb25243b661f55a7e0d4f05e3951165380` vor. Die 98 Dateien stimmen bytegleich mit dem extern gesicherten Stand überein. Das b010-Komplettpaket hat SHA-256 `50e19f0b3b196bca16583c6924bc19c48907cf33088f6b2c69bfd290b954c921`. Dieser Dokumentationscommit enthält die Freigabe. Die tatsächliche TEST-Veröffentlichung wird separat protokolliert. Die native iPhone-Prüfung von b010, die native Wiederherstellung und F-008 bleiben offen.
+
+## Historischer Stand · lokale Korrektur b010
+
+Der Auftraggeber genehmigte am 20.12.2026 mit „Dann weiter…“ die lokale Korrektur und Prüfung der nachfolgenden Bildanzeige. Die Freigabe erfasst den lokalen Arbeitsstand. Git, TEST und PROD bleiben auf den unten belegten Referenzen.
+
+**AP01-13/15/16 und G1-E10.** Fehlt im Produkt-Tagebucheintrag das Feld `productImageId`, versucht die Ansicht anhand der gespeicherten `foodId` das aktuelle Produktbild zu laden. Ein dem Lebensmittel zugehöriges und darstellbares Produktbild erscheint ausdrücklich als „Aktuelle Produktvorschau“. Vorhandene historische Bezüge und ausdrücklich gespeichertes `null` behalten ihren Vorrang. Ohne gültiges Bild bleibt der Platzhalter, für Gerichte gilt weiterhin die gespeicherte Gerichtsfotoreferenz. Der Rückgriff schreibt weder eine Referenz noch eine Bildkopie. Tagesbilanzen, Datenbankversion 4 und Backupformat 1 bleiben unverändert.
+
+**Nachtrag zum iPhone-TEST b009.** Der Auftraggeber stellte klar:
+
+> Es war ein Fehler meinerseits. Ich war offline und der Fehler war kein Fehler im Backup sondern wegen des fehlenden Zugangs zur Cloud. Jetzt ist der Fehler weg
+
+Laut geprüftem Nachtrag bestanden die vorliegende b009-ZIP und die drei ergänzenden ZIPs CRC und den unveränderten b009-Validator. Die neun positiven Anwenderstichproben bleiben gültig. Die Sicherungen 23:20:25 und 23:22:54 enthalten jeweils ein Gefäß, ein Rezept, eine Rezeptversion und eine Gerichtsbuchung. Die Sicherungen 22:28:59 und 23:26:18 enthalten identische Nutzdaten ohne diese neuen Datensätze. Eine bewusst vorgenommene Wiederherstellung ist weiterhin unbestätigt. Kein Backupdefekt nachgewiesen. Die tatsächliche native Wiederherstellung und F-008 bleiben offen. Der frühere Befund bleibt als historische Quelle bestehen. Für b010 wurden ausschließlich synthetische Testdaten verwendet.
+
+| Bereich | Referenz |
+| --- | --- |
+| Freigegebener Ausgangsstand | develop/0.4.3 auf 75b58c3550d48555b8f1a59a12e16ae5121149cf |
+| TEST | 0.4.3-b009, 0fe21a3c3899d24d962e19caddc74c838040b96c, Deployment 8693808453 |
+| PROD | 0.4.2-b006, d18c23ba59e960c4d6af874d52814f29839891c5 |
+
+[Gezielte lokale Prüfungen](TESTPLAN.md#bildvorschau-b010). Nach externer Sicherung des b010-Endstands folgt die technische Bewertung durch die Projektleitung. Eine spätere Git-Integration und Bereitstellung erfordern eigene Genehmigungen.
+
+## Historischer Abnahmestand · 0.4.3-b009 · technisch abgenommen
 
 Der Auftraggeber bestätigte die dauerhafte externe Ablage des b009-Komplettpakets einschließlich Prüfnachweisen und SHA-256-Prüfsummen. Er nahm b009 im nachgewiesenen technischen Prüfumfang vollständig ab, bestätigte G1, G2 und G3 und genehmigte die Abschlussdokumentation sowie die Git-Integration ausschließlich auf `develop/0.4.3`.
 

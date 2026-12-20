@@ -1,5 +1,31 @@
 # Testplan
 
+<a id="nt044-b005"></a>
+## 0.4.4-b005 · Gezielte Prüfung der PDF-Berichte
+
+| Bereich | Ergebnis |
+| --- | --- |
+| B005-01 und B005-05 | PASS. Nur sechs Nährwerte in PDF-Tabellen, Diagrammen, Zielen und Anhang. Historische Aufnahme statt aktueller Produktwerte. Unabhängig erwartete Summen und Mittel bestätigt, darunter 300 und 150 kcal im Wochenfall. Fehlender Wert als Gedankenstrich, echte Null als 0 und bekannte Mindestwerte mit ≥. |
+| B005-02 und B005-03 | PASS. Sechs A4-PDFs für Tag, Woche und Monat mit und ohne Optionen sowie leerer Zeitraum und Kombibericht. Diagramme separat abschaltbar. Mehrseitiger Tagesanhang mit 28 Einträgen, wiederholten Tabellenköpfen, Mahlzeit, Datum und Verzehrmengen. Alle Seiten unabhängig gelesen und gerendert. Sichtprüfung repräsentativer Seiten und Kontrolle der Textgrenzen. Historische Zielwerte und Toleranzspannen erhalten. |
+| B005-04 | PASS. Geänderter Statistikabschnitt in der gemeinsamen Handbuchquelle und im vollständigen 17-seitigen PDF-Handbuch geprüft. |
+| Integration | PASS. Chromium 156 mit frischer isolierter Origin, synthetischen Daten und mobiler Breite. Aktueller Monat ist Standard. Regulärer Wechsel von b004 auf b005, neuer Cache mit 58 bytegleichen Ressourcen, Neustart und Export offline. Dateninhalt aller 13 Stores unverändert. |
+| Grenzen | NOT RUN. Native iPhone-PDF-Anzeige, Teilen und Drucken. Die bekannten Grenzen zur nativen Wiederherstellung und F-008 unter echter Speicherlast bleiben offen. Frühere Prüfungen zu den unveränderten Arbeitspaketen wurden nicht wiederholt. |
+
+<a id="nt044-test"></a>
+## Bereitstellungsprüfung 0.4.4-b004 · 20.12.2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Integration | PASS. Komplettpaket und inneres Archiv samt Prüfsummen, 104 Dateien einzeln und Gesamtfingerabdruck bestätigt. GitHub meldet für beide Commits sämtliche Pfade, Modi und Blob-IDs wie lokal. |
+| Datenschutz und Snapshot | PASS. Nur die genehmigte AP05-Abweichung. Vorgänger b010 als einziger Elterncommit. Neutrale Identität für Autor und Committer. |
+| Pages | PASS. Build, Statusmeldung und Deployment für 4bb6fe5 erfolgreich. GitHub weist auf die Ausführung der für Node.js 20 vorgesehenen Aktion upload-artifact v4 unter Node.js 24 hin. Keine Konfigurationsänderung. |
+| Öffentliche HTTPS-Prüfung | NOT RUN im Browser. Proxy verweigert bereits CONNECT mit HTTP 403 für Startseite, Build und Service Worker. Direkter Artefaktabruf ebenfalls verweigert. Builddatei über GitHub-API bytegleich. |
+| Simulierte TEST-Origin | PASS. Exakter TEST-Commit lokal per HTTPS, frischer Chromium-Kontext, 390 × 750 Pixel. Build b004, TEST-Kennung, TEST-Manifest, Start, IndexedDB 4 mit 13 Stores, 58 von 58 Cache-Antworten mit SHA-256, Offline-Neustart, Monatsbericht und 16 Kapitel. Der erste Selektor erwartete den zugänglichen Namen ohne Menü-Pfeil. Nach Kontrolle des Namens mit Pfeil war der Aufruf über den sichtbaren Text erfolgreich. Keine App-Änderung. |
+| Bestandsschutz | PASS. PROD-Branch, main und develop/0.4.3 unverändert. Keine persönlichen Daten verwendet. Praktische iPhone-Abnahme ausstehend. |
+
+Auf dem iPhone die aktualisierte TEST-App und den Offline-Neustart prüfen. Ein Produkt im Gericht anlegen, Hilfe öffnen und zur Eingabe zurückkehren. Monats- und Wochenbericht kombiniert sowie vollständiges Handbuch als PDF sichern, teilen und Druckvorschau prüfen. Menüwege für Sicherung und KI unterscheiden. Keine probeweise Ersetzung persönlicher Daten.
+
+
 <a id="nt044"></a>
 ## 0.4.4-b004 · Integrierte technische Prüfung
 

@@ -1,5 +1,30 @@
 # Testplan
 
+<a id="nt044-b006"></a>
+## 0.4.4-b006 · Gezielte Prüfung
+
+| Gegenstand | Ergebnis |
+| --- | --- |
+| G4 Vorversuch und Integration | PASS. DB4 auf DB5 mit 13 Stores, Datensätzen und Binärdaten. Blockade, Abbruch, Wiederholung, alte Fenster, erneutes DB4-Öffnen und originaler b005-Wiederherstellungsworker. Unabhängige DB4 lehnt echte DB5-ZIP mit Schätzung ab. |
+| Erfassung | PASS. Kamera- und Dateifelder getrennt, zwei Bilder je Gruppe im Chromium-Dateitest, Vorschau und Entfernen, Prompt-Maße und Nutzerhinweise. Ein Gerichtsmodell sowie drei Bestandteile mit enthaltenem Reis, wiederholten Ansichten und geteilter Beilage. Die modellierte Antwort stammt aus dem Test. |
+| JSON und Verzehr | PASS. Version, ungültiges JSON, doppelte IDs und negative Werte abgelehnt. Vorschau und Abbruch ohne Datenänderung. Unterschiedliche Prozent- und Grammanteile, 470 kcal, Null, unbekannte und teilweise bekannte Werte, Korrektur einer Buchung bei gleicher ID, doppelter Klick ohne zweite Buchung. |
+| Datensicherung | PASS. Tatsächlicher DB5-ZIP-Rundlauf und gültige DB4-ZIP unter DB5. Manipulierte Berechnung abgewiesen, F-007-Sperre, veraltete Revision und Transaktionsrollback. |
+| Bericht und Handbuch | PASS. Kennzeichnung im PDF-Anhang, Offline-Export, aktualisiertes Handbuch-PDF und Kontextkapitel. |
+| Referenzkarte | PASS. Gemessen 85,6001 × 53,9799 mm. Kontrollstrecke 100,0002 mm und 101 gleichmäßig im Millimeterabstand angeordnete Teilstriche. |
+| Offline-Wechsel | PASS. Synthetischer b005→b006-Service-Worker-Wechsel, 61 Ressourcen abgeglichen, Offline-Neustart und migrierte Nutzdaten unverändert. |
+| Grenzen | NOT RUN. Externe KI-Analyse, native iPhone-Kamera und Druck bei tatsächlicher Größe, eigene Wiederholung der DB1–DB3-Historienmatrix, echter Speichergrenztest F-008. |
+
+<a id="nt044-b005-test"></a>
+## Bereitstellungsprüfung 0.4.4-b005
+
+| Gegenstand | Ergebnis |
+| --- | --- |
+| Git und Datenschutz | PASS. Freigegebenes Paket, 104 Dateien und Prüfsummen bestätigt. Ein TEST-Snapshot mit neutraler Identität und bisheriger AP05-Anonymisierung. Die übrigen Dateien sind identisch zum integrierten Stand. |
+| GitHub Pages | PASS. [Workflow 50640866003](https://github.com/nutritrack-testing/nutritrack/actions/runs/50640866003), Build 1485592653 und Deployment 8706458132 bestätigen den TEST-Commit. |
+| Direkter öffentlicher HTTPS-Abruf | NOT RUN. Der Umgebungsproxy verweigerte die Verbindung (HTTP 403). Die Builddatei aus der GitHub-API stimmt bytegenau mit dem TEST-Commit überein. |
+| Nachgebildete TEST-Origin | PASS. Chromium 156 mit exaktem TEST-Commit. b005, TEST-Kennung, Manifest, 58 Cache-Ressourcen mit SHA-256-Abgleich, Offline-Neustart, lokale PDF-Erstellung und Handbuch. |
+| Praktische Abnahme | NOT RUN. Native PDF-Anzeige, Teilen und Drucken am iPhone ausstehend. |
+
 <a id="nt044-b005"></a>
 ## 0.4.4-b005 · Gezielte Prüfung der PDF-Berichte
 
